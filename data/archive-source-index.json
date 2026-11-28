@@ -1267,7 +1267,8 @@
       "archive_item": "samsung-opensource-14334",
       "models": [
         "SM-A066B",
-        "SM-A066E"
+        "SM-A066E",
+        "SM-A066M"
       ],
       "firmware_versions": [
         "A066BXXS8CZI1",
@@ -1461,6 +1462,7 @@
         "SM-F731B",
         "SM-F731D",
         "SM-F731J",
+        "SM-F731N",
         "SM-F731Q",
         "SM-F731U",
         "SM-F731U1",
@@ -4071,7 +4073,8 @@
         "SM-A166E",
         "SM-A166L",
         "SM-A166M",
-        "SM-A166U"
+        "SM-A166U",
+        "SM-A166U1"
       ],
       "firmware_versions": [
         "A166BXXSADZH1",
@@ -5127,6 +5130,7 @@
         "SM-F946B",
         "SM-F946D",
         "SM-F946J",
+        "SM-F946N",
         "SM-F946Q",
         "SM-F946U",
         "SM-F946U1",
@@ -6167,7 +6171,8 @@
     {
       "archive_item": "samsung-opensource-14219",
       "models": [
-        "SM-A146B"
+        "SM-A146B",
+        "SM-A146M"
       ],
       "firmware_versions": [
         "A146BXXSFDZI2",
@@ -6686,7 +6691,8 @@
       "models": [
         "SM-G991Q",
         "SM-G991U",
-        "SM-G991U1"
+        "SM-G991U1",
+        "SM-G991W"
       ],
       "firmware_versions": [
         "G991QOPU1CWD2",
@@ -8176,7 +8182,8 @@
       "archive_item": "samsung-opensource-14170",
       "models": [
         "SM-A245F",
-        "SM-A245M"
+        "SM-A245M",
+        "SM-A245N"
       ],
       "firmware_versions": [
         "A245FXXS3AWH4",
@@ -8376,7 +8383,8 @@
         "SM-S7110",
         "SM-S711J",
         "SM-S711U",
-        "SM-S711U1"
+        "SM-S711U1",
+        "SM-S711W"
       ],
       "firmware_versions": [
         "S7110ZHS5CXI1",
@@ -8459,7 +8467,8 @@
         "SM-S7110",
         "SM-S711J",
         "SM-S711U",
-        "SM-S711U1"
+        "SM-S711U1",
+        "SM-S711W"
       ],
       "firmware_versions": [
         "S7110ZHS6CXK8",
@@ -9363,6 +9372,7 @@
     {
       "archive_item": "samsung-opensource-14136",
       "models": [
+        "SM-S9380",
         "SM-S9380V"
       ],
       "firmware_versions": [
@@ -9409,6 +9419,7 @@
         "SM-R955N",
         "SM-R955U",
         "SM-R960",
+        "SM-R9650",
         "SM-R965F",
         "SM-R965N",
         "SM-R965U"
@@ -9647,7 +9658,18 @@
       "archive_item": "samsung-opensource-14134",
       "models": [
         "SM-R900",
-        "SM-R905F"
+        "SM-R905F",
+        "SM-R905N",
+        "SM-R905U",
+        "SM-R910",
+        "SM-R9150",
+        "SM-R915F",
+        "SM-R915N",
+        "SM-R915U",
+        "SM-R920",
+        "SM-R925F",
+        "SM-R925N",
+        "SM-R925U"
       ],
       "firmware_versions": [
         "R900XXU1BWL1",
@@ -9774,7 +9796,13 @@
     {
       "archive_item": "samsung-opensource-14130",
       "models": [
-        "SM-R865F"
+        "SM-R865F",
+        "SM-R875F",
+        "SM-R885F",
+        "SM-R895F",
+        "SM-R905F",
+        "SM-R915F",
+        "SM-R925F"
       ],
       "firmware_versions": [
         "R865FXXS1GWG1",
@@ -9799,7 +9827,22 @@
       "archive_item": "samsung-opensource-14129",
       "models": [
         "SM-R930",
-        "SM-R935U"
+        "SM-R935F",
+        "SM-R935N",
+        "SM-R935U",
+        "SM-R940",
+        "SM-R945F",
+        "SM-R945N",
+        "SM-R945U",
+        "SM-R950",
+        "SM-R955F",
+        "SM-R955N",
+        "SM-R955U",
+        "SM-R960",
+        "SM-R9650",
+        "SM-R965F",
+        "SM-R965N",
+        "SM-R965U"
       ],
       "firmware_versions": [
         "R930TBU1AWH4",
@@ -9851,7 +9894,23 @@
     {
       "archive_item": "samsung-opensource-14128",
       "models": [
-        "SM-R860"
+        "SM-R860",
+        "SM-R865F",
+        "SM-R865N",
+        "SM-R865U",
+        "SM-R870",
+        "SM-R875F",
+        "SM-R875N",
+        "SM-R875U",
+        "SM-R880",
+        "SM-R885F",
+        "SM-R885N",
+        "SM-R885U",
+        "SM-R890",
+        "SM-R8950",
+        "SM-R895F",
+        "SM-R895N",
+        "SM-R895U"
       ],
       "firmware_versions": [
         "R860TBU1HWL1",
@@ -9954,7 +10013,18 @@
       "archive_item": "samsung-opensource-14127",
       "models": [
         "SM-R900",
-        "SM-R905N"
+        "SM-R905F",
+        "SM-R905N",
+        "SM-R905U",
+        "SM-R910",
+        "SM-R9150",
+        "SM-R915F",
+        "SM-R915N",
+        "SM-R915U",
+        "SM-R920",
+        "SM-R925F",
+        "SM-R925N",
+        "SM-R925U"
       ],
       "firmware_versions": [
         "R900XXS1CYE9",
@@ -10181,6 +10251,7 @@
         "SM-R935N",
         "SM-R935U",
         "SM-R940",
+        "SM-R9450",
         "SM-R945F",
         "SM-R945N",
         "SM-R945U",
@@ -10189,6 +10260,7 @@
         "SM-R955N",
         "SM-R955U",
         "SM-R960",
+        "SM-R9650",
         "SM-R965F",
         "SM-R965N",
         "SM-R965U"
@@ -10387,7 +10459,14 @@
     {
       "archive_item": "samsung-opensource-14124",
       "models": [
-        "SM-R930"
+        "SM-R930",
+        "SM-R935N",
+        "SM-R940",
+        "SM-R945N",
+        "SM-R950",
+        "SM-R955N",
+        "SM-R960",
+        "SM-R965N"
       ],
       "firmware_versions": [
         "R930TBU1BXL2",
@@ -10596,9 +10675,17 @@
       "models": [
         "SM-L320",
         "SM-L325F",
+        "SM-L325N",
         "SM-L325U",
+        "SM-L330",
+        "SM-L3350",
+        "SM-L335F",
+        "SM-L335N",
+        "SM-L335U",
         "SM-L500",
+        "SM-L5050",
         "SM-L505F",
+        "SM-L505N",
         "SM-L505U"
       ],
       "firmware_versions": [
@@ -10705,6 +10792,8 @@
       "archive_item": "samsung-opensource-14121",
       "models": [
         "SM-L700",
+        "SM-L7050",
+        "SM-L705F",
         "SM-L705N",
         "SM-L705U"
       ],
@@ -10872,7 +10961,14 @@
       "archive_item": "samsung-opensource-14119",
       "models": [
         "SM-L300",
-        "SM-L305U"
+        "SM-L305F",
+        "SM-L305N",
+        "SM-L305U",
+        "SM-L310",
+        "SM-L3150",
+        "SM-L315F",
+        "SM-L315N",
+        "SM-L315U"
       ],
       "firmware_versions": [
         "L300XXU1BYK1",
@@ -10910,8 +11006,15 @@
     {
       "archive_item": "samsung-opensource-14118",
       "models": [
+        "SM-L300",
         "SM-L305F",
-        "SM-L305U"
+        "SM-L305N",
+        "SM-L305U",
+        "SM-L310",
+        "SM-L3150",
+        "SM-L315F",
+        "SM-L315N",
+        "SM-L315U"
       ],
       "firmware_versions": [
         "L300XXU1AXK6",
@@ -11006,7 +11109,23 @@
     {
       "archive_item": "samsung-opensource-14116",
       "models": [
-        "SM-R860"
+        "SM-R860",
+        "SM-R865F",
+        "SM-R865N",
+        "SM-R865U",
+        "SM-R870",
+        "SM-R875F",
+        "SM-R875N",
+        "SM-R875U",
+        "SM-R880",
+        "SM-R885F",
+        "SM-R885N",
+        "SM-R885U",
+        "SM-R890",
+        "SM-R8950",
+        "SM-R895F",
+        "SM-R895N",
+        "SM-R895U"
       ],
       "firmware_versions": [
         "R860TBS1IYE9",
@@ -11134,7 +11253,23 @@
       "models": [
         "SM-R860",
         "SM-R861",
-        "SM-R865F"
+        "SM-R865F",
+        "SM-R865N",
+        "SM-R865U",
+        "SM-R866U",
+        "SM-R870",
+        "SM-R875F",
+        "SM-R875N",
+        "SM-R875U",
+        "SM-R880",
+        "SM-R885F",
+        "SM-R885N",
+        "SM-R885U",
+        "SM-R890",
+        "SM-R8950",
+        "SM-R895F",
+        "SM-R895N",
+        "SM-R895U"
       ],
       "firmware_versions": [
         "R860TBS2JZE1",
@@ -11351,7 +11486,18 @@
       "archive_item": "samsung-opensource-14114",
       "models": [
         "SM-R900",
-        "SM-R905U"
+        "SM-R905F",
+        "SM-R905N",
+        "SM-R905U",
+        "SM-R910",
+        "SM-R9150",
+        "SM-R915F",
+        "SM-R915N",
+        "SM-R915U",
+        "SM-R920",
+        "SM-R925F",
+        "SM-R925N",
+        "SM-R925U"
       ],
       "firmware_versions": [
         "R900XXS2DZE1",
@@ -11503,7 +11649,24 @@
     {
       "archive_item": "samsung-opensource-14113",
       "models": [
-        "SM-R930"
+        "SM-R930",
+        "SM-R935F",
+        "SM-R935N",
+        "SM-R935U",
+        "SM-R940",
+        "SM-R9450",
+        "SM-R945F",
+        "SM-R945N",
+        "SM-R945U",
+        "SM-R950",
+        "SM-R955F",
+        "SM-R955N",
+        "SM-R955U",
+        "SM-R960",
+        "SM-R9650",
+        "SM-R965F",
+        "SM-R965N",
+        "SM-R965U"
       ],
       "firmware_versions": [
         "R930TBS1CZA1",
@@ -12021,6 +12184,7 @@
       "archive_item": "samsung-opensource-14102",
       "models": [
         "SM-A155F",
+        "SM-A155M",
         "SM-A155N"
       ],
       "firmware_versions": [
@@ -12059,7 +12223,8 @@
         "SM-A136M",
         "SM-A136S",
         "SM-A136U",
-        "SM-A136U1"
+        "SM-A136U1",
+        "SM-A136W"
       ],
       "firmware_versions": [
         "A136BXXS5CWK3",
@@ -12211,7 +12376,8 @@
         "SM-A136M",
         "SM-A136S",
         "SM-A136U",
-        "SM-A136U1"
+        "SM-A136U1",
+        "SM-A136W"
       ],
       "firmware_versions": [
         "A136BXXS4CWE1",
@@ -12528,6 +12694,7 @@
       "archive_item": "samsung-opensource-14094",
       "models": [
         "SM-X810",
+        "SM-X816B",
         "SM-X816N",
         "SM-X818U"
       ],
@@ -12808,7 +12975,9 @@
       "archive_item": "samsung-opensource-14088",
       "models": [
         "SM-A146P",
-        "SM-A146U1"
+        "SM-A146U",
+        "SM-A146U1",
+        "SM-A146W"
       ],
       "firmware_versions": [
         "A146PXXSIEZE1",
@@ -14110,7 +14279,8 @@
       "models": [
         "SM-G998D",
         "SM-G998U",
-        "SM-G998U1"
+        "SM-G998U1",
+        "SM-G998W"
       ],
       "firmware_versions": [
         "G998U1UES5DWA4",
@@ -16949,6 +17119,7 @@
     {
       "archive_item": "samsung-opensource-13999",
       "models": [
+        "SM-E566B",
         "SM-M566B"
       ],
       "firmware_versions": [
@@ -17976,7 +18147,8 @@
       "archive_item": "samsung-opensource-13970",
       "models": [
         "SM-A566S",
-        "SM-A566U1"
+        "SM-A566U1",
+        "SM-A566W"
       ],
       "firmware_versions": [
         "A566SKSU1AYFB",
@@ -18606,7 +18778,9 @@
     {
       "archive_item": "samsung-opensource-13954",
       "models": [
-        "SM-A166U"
+        "SM-A166U",
+        "SM-A166U1",
+        "SM-A166W"
       ],
       "firmware_versions": [
         "A166U1UES2BYF3",
@@ -20459,6 +20633,7 @@
       "archive_item": "samsung-opensource-13913",
       "models": [
         "SM-S906U",
+        "SM-S906U1",
         "SM-S906W"
       ],
       "firmware_versions": [
@@ -21169,6 +21344,7 @@
       "models": [
         "SM-G996J",
         "SM-G996U",
+        "SM-G996U1",
         "SM-G996W"
       ],
       "firmware_versions": [
@@ -21678,7 +21854,9 @@
       "archive_item": "samsung-opensource-13890",
       "models": [
         "SM-S901E",
-        "SM-S901U"
+        "SM-S901U",
+        "SM-S901U1",
+        "SM-S901W"
       ],
       "firmware_versions": [
         "S901EXXS9EXE4",
@@ -22753,6 +22931,7 @@
       "models": [
         "SM-A546U",
         "SM-A546U1",
+        "SM-A546V",
         "SM-A546W"
       ],
       "firmware_versions": [
@@ -22847,6 +23026,8 @@
       "archive_item": "samsung-opensource-13863",
       "models": [
         "SM-A546U",
+        "SM-A546U1",
+        "SM-A546V",
         "SM-A546W"
       ],
       "firmware_versions": [
@@ -22941,7 +23122,9 @@
       "archive_item": "samsung-opensource-13862",
       "models": [
         "SM-A546U",
-        "SM-A546U1"
+        "SM-A546U1",
+        "SM-A546V",
+        "SM-A546W"
       ],
       "firmware_versions": [
         "A546U1UES5BWL1",
@@ -23740,6 +23923,7 @@
       "archive_item": "samsung-opensource-13841",
       "models": [
         "SM-A146P",
+        "SM-A146U",
         "SM-A146U1",
         "SM-A146W"
       ],
@@ -23913,7 +24097,8 @@
       "archive_item": "samsung-opensource-13838",
       "models": [
         "SM-P613",
-        "SM-P619"
+        "SM-P619",
+        "SM-P619N"
       ],
       "firmware_versions": [
         "P613KOS7CXJ1",
@@ -24013,8 +24198,10 @@
       "archive_item": "samsung-opensource-13836",
       "models": [
         "SM-A135F",
+        "SM-A135M",
         "SM-A135N",
-        "SM-A135U"
+        "SM-A135U",
+        "SM-A135U1"
       ],
       "firmware_versions": [
         "A135FXXS9EXI2",
@@ -24122,7 +24309,9 @@
       "archive_item": "samsung-opensource-13835",
       "models": [
         "SM-A146P",
-        "SM-A146U1"
+        "SM-A146U",
+        "SM-A146U1",
+        "SM-A146W"
       ],
       "firmware_versions": [
         "A146PXXSCEYG1",
@@ -24257,7 +24446,8 @@
     {
       "archive_item": "samsung-opensource-13833",
       "models": [
-        "SM-A146B"
+        "SM-A146B",
+        "SM-A146M"
       ],
       "firmware_versions": [
         "A146BXXSCDZB2",
@@ -25165,7 +25355,8 @@
     {
       "archive_item": "samsung-opensource-13803",
       "models": [
-        "SM-X926B"
+        "SM-X926B",
+        "SM-X926N"
       ],
       "firmware_versions": [
         "X926BXXS5CYK1",
@@ -25568,7 +25759,9 @@
     {
       "archive_item": "samsung-opensource-13790",
       "models": [
-        "SM-A057F"
+        "SM-A057F",
+        "SM-A057G",
+        "SM-A057M"
       ],
       "firmware_versions": [
         "A057FXXSDDZB3",
@@ -25769,7 +25962,8 @@
       "archive_item": "samsung-opensource-13781",
       "models": [
         "SM-A3760",
-        "SM-A376B"
+        "SM-A376B",
+        "SM-A376E"
       ],
       "firmware_versions": [
         "A3760ZHS2AZC2",
@@ -27844,7 +28038,8 @@
     {
       "archive_item": "samsung-opensource-13732",
       "models": [
-        "SM-A055F"
+        "SM-A055F",
+        "SM-A055M"
       ],
       "firmware_versions": [
         "A055FXXSFDZD1",
@@ -32415,7 +32610,8 @@
     {
       "archive_item": "samsung-opensource-13593",
       "models": [
-        "SM-E055F"
+        "SM-E055F",
+        "SM-M055F"
       ],
       "firmware_versions": [
         "E055FXXS6CZA1",
@@ -32659,6 +32855,7 @@
     {
       "archive_item": "samsung-opensource-13580",
       "models": [
+        "SM-E566B",
         "SM-M566B"
       ],
       "firmware_versions": [
@@ -33029,7 +33226,10 @@
       "archive_item": "samsung-opensource-13571",
       "models": [
         "SM-A076B",
-        "SM-A076M"
+        "SM-A076E",
+        "SM-A076M",
+        "SM-E076B",
+        "SM-M076B"
       ],
       "firmware_versions": [
         "A076BXXS2AZA3",
@@ -33128,7 +33328,8 @@
     {
       "archive_item": "samsung-opensource-13569",
       "models": [
-        "SM-A155F"
+        "SM-A155F",
+        "SM-A155M"
       ],
       "firmware_versions": [
         "A155FXXS8DYL1",
@@ -33235,8 +33436,10 @@
     {
       "archive_item": "samsung-opensource-13564",
       "models": [
+        "SM-A156B",
         "SM-A156E",
         "SM-A156L",
+        "SM-A156M",
         "SM-A156U",
         "SM-A156U1",
         "SM-A156W"
@@ -35021,6 +35224,7 @@
       "archive_item": "samsung-opensource-13512",
       "models": [
         "SM-A037F",
+        "SM-A037G",
         "SM-A037M"
       ],
       "firmware_versions": [
@@ -35612,7 +35816,8 @@
       "models": [
         "SM-X810",
         "SM-X816B",
-        "SM-X816N"
+        "SM-X816N",
+        "SM-X818U"
       ],
       "firmware_versions": [
         "X810XXU5CYD9",
@@ -35682,7 +35887,8 @@
     {
       "archive_item": "samsung-opensource-13487",
       "models": [
-        "SM-A075F"
+        "SM-A075F",
+        "SM-A075M"
       ],
       "firmware_versions": [
         "A075FXXS2BYL1",
@@ -36981,7 +37187,9 @@
       "archive_item": "samsung-opensource-13457",
       "models": [
         "SM-A135F",
+        "SM-A135M",
         "SM-A135N",
+        "SM-A135U",
         "SM-A135U1"
       ],
       "firmware_versions": [
@@ -37832,7 +38040,8 @@
     {
       "archive_item": "samsung-opensource-13441",
       "models": [
-        "SM-A346B"
+        "SM-A346B",
+        "SM-A346M"
       ],
       "firmware_versions": [
         "A346BXXSCEYL1",
@@ -40578,7 +40787,8 @@
     {
       "archive_item": "samsung-opensource-13376",
       "models": [
-        "SM-A047F"
+        "SM-A047F",
+        "SM-A047M"
       ],
       "firmware_versions": [
         "A047FXXS9EXJ1",
@@ -41131,7 +41341,8 @@
     {
       "archive_item": "samsung-opensource-13352",
       "models": [
-        "SM-A045F"
+        "SM-A045F",
+        "SM-A045M"
       ],
       "firmware_versions": [
         "A045FXXSAEYC4",
@@ -41442,6 +41653,7 @@
         "SM-L700",
         "SM-L7050",
         "SM-L705F",
+        "SM-L705N",
         "SM-L705U"
       ],
       "firmware_versions": [
@@ -43783,7 +43995,8 @@
     {
       "archive_item": "samsung-opensource-13259",
       "models": [
-        "SM-A065F"
+        "SM-A065F",
+        "SM-A065M"
       ],
       "firmware_versions": [
         "A065FXXS4BYG2",
@@ -45554,7 +45767,8 @@
     {
       "archive_item": "samsung-opensource-13204",
       "models": [
-        "SM-A146B"
+        "SM-A146B",
+        "SM-A146M"
       ],
       "firmware_versions": [
         "A146BXXS9DYH1",
@@ -45939,6 +46153,7 @@
       "archive_item": "samsung-opensource-13191",
       "models": [
         "SM-A356B",
+        "SM-A356E",
         "SM-A356N",
         "SM-A356U",
         "SM-A356U1",
@@ -46092,7 +46307,8 @@
     {
       "archive_item": "samsung-opensource-13186",
       "models": [
-        "SM-A346B"
+        "SM-A346B",
+        "SM-A346M"
       ],
       "firmware_versions": [
         "A346BXXSADYG1",
@@ -46454,7 +46670,8 @@
     {
       "archive_item": "samsung-opensource-13173",
       "models": [
-        "SM-M556B"
+        "SM-M556B",
+        "SM-M556E"
       ],
       "firmware_versions": [
         "M556BXXS4BYH2",
@@ -46553,6 +46770,7 @@
     {
       "archive_item": "samsung-opensource-13169",
       "models": [
+        "SM-E566B",
         "SM-M566B"
       ],
       "firmware_versions": [
@@ -47381,6 +47599,7 @@
       "archive_item": "samsung-opensource-13130",
       "models": [
         "SM-A057F",
+        "SM-A057G",
         "SM-A057M"
       ],
       "firmware_versions": [
@@ -47835,7 +48054,8 @@
     {
       "archive_item": "samsung-opensource-13120",
       "models": [
-        "SM-A155F"
+        "SM-A155F",
+        "SM-A155M"
       ],
       "firmware_versions": [
         "A155FXXS7CYG1",
@@ -47913,7 +48133,9 @@
     {
       "archive_item": "samsung-opensource-13118",
       "models": [
-        "SM-A356E"
+        "SM-A356E",
+        "SM-A356U",
+        "SM-A356U1"
       ],
       "firmware_versions": [
         "A356EXXS5BYF1",
@@ -48463,6 +48685,7 @@
     {
       "archive_item": "samsung-opensource-13098",
       "models": [
+        "SM-E156B",
         "SM-M156B"
       ],
       "firmware_versions": [
@@ -50419,8 +50642,12 @@
     {
       "archive_item": "samsung-opensource-13034",
       "models": [
+        "SM-S7210",
         "SM-S721B",
-        "SM-S721N"
+        "SM-S721N",
+        "SM-S721U",
+        "SM-S721U1",
+        "SM-S721W"
       ],
       "firmware_versions": [
         "S7210ZHS5BYF2",
@@ -50892,6 +51119,7 @@
       "archive_item": "samsung-opensource-13007",
       "models": [
         "SM-A136B",
+        "SM-A136M",
         "SM-A136S"
       ],
       "firmware_versions": [
@@ -53505,7 +53733,9 @@
     {
       "archive_item": "samsung-opensource-12927",
       "models": [
-        "SM-A166U"
+        "SM-A166U",
+        "SM-A166U1",
+        "SM-A166W"
       ],
       "firmware_versions": [
         "A166U1UES1AYC1",
@@ -54627,7 +54857,9 @@
       "models": [
         "SM-A356B",
         "SM-A356E",
-        "SM-A356U1"
+        "SM-A356U",
+        "SM-A356U1",
+        "SM-A356W"
       ],
       "firmware_versions": [
         "A356BXXS4AYB1",
@@ -55871,7 +56103,8 @@
       "archive_item": "samsung-opensource-12850",
       "models": [
         "SM-X110",
-        "SM-X115"
+        "SM-X115",
+        "SM-X115N"
       ],
       "firmware_versions": [
         "X110XXS4BYBC",
@@ -57811,7 +58044,9 @@
       "models": [
         "SM-A356B",
         "SM-A356E",
-        "SM-A356U1"
+        "SM-A356U",
+        "SM-A356U1",
+        "SM-A356W"
       ],
       "firmware_versions": [
         "A356BXXS3AXI3",
@@ -58062,6 +58297,7 @@
       "archive_item": "samsung-opensource-12768",
       "models": [
         "SM-A165F",
+        "SM-A165M",
         "SM-A165N"
       ],
       "firmware_versions": [
@@ -58197,7 +58433,9 @@
       "archive_item": "samsung-opensource-12765",
       "models": [
         "SM-X110",
-        "SM-X115"
+        "SM-X115",
+        "SM-X115N",
+        "SM-X117"
       ],
       "firmware_versions": [
         "X110XXS3BXG1",
@@ -59166,7 +59404,8 @@
     {
       "archive_item": "samsung-opensource-12722",
       "models": [
-        "SM-X926B"
+        "SM-X926B",
+        "SM-X926N"
       ],
       "firmware_versions": [
         "X926BXXS2AXJ7",
@@ -59320,7 +59559,8 @@
     {
       "archive_item": "samsung-opensource-12713",
       "models": [
-        "SM-A042F"
+        "SM-A042F",
+        "SM-A042M"
       ],
       "firmware_versions": [
         "A042FXXU7EXE3",
@@ -59349,6 +59589,7 @@
       "archive_item": "samsung-opensource-12712",
       "models": [
         "SM-S721U",
+        "SM-S721U1",
         "SM-S721W"
       ],
       "firmware_versions": [
@@ -60025,6 +60266,7 @@
     {
       "archive_item": "samsung-opensource-12690",
       "models": [
+        "SM-A5260",
         "SM-A526B",
         "SM-A526U",
         "SM-A526U1",
@@ -60165,6 +60407,7 @@
       "archive_item": "samsung-opensource-12689",
       "models": [
         "SM-S916B",
+        "SM-S916N",
         "SM-S916U",
         "SM-S916U1",
         "SM-S916W"
@@ -60341,9 +60584,11 @@
       "archive_item": "samsung-opensource-12683",
       "models": [
         "SM-S918B",
+        "SM-S918N",
         "SM-S918Q",
         "SM-S918U",
-        "SM-S918U1"
+        "SM-S918U1",
+        "SM-S918W"
       ],
       "firmware_versions": [
         "S918BXXS6CXHA",
@@ -60428,6 +60673,7 @@
         "SM-S911B",
         "SM-S911C",
         "SM-S911J",
+        "SM-S911N",
         "SM-S911U",
         "SM-S911U1",
         "SM-S911W"
@@ -60962,6 +61208,7 @@
     {
       "archive_item": "samsung-opensource-12664",
       "models": [
+        "SM-A136B",
         "SM-A136M",
         "SM-A136S"
       ],
@@ -62342,7 +62589,8 @@
         "SM-F946N",
         "SM-F946Q",
         "SM-F946U",
-        "SM-F946U1"
+        "SM-F946U1",
+        "SM-F946W"
       ],
       "firmware_versions": [
         "F946BTBS1CXCH",
@@ -62733,6 +62981,7 @@
     {
       "archive_item": "samsung-opensource-12592",
       "models": [
+        "SM-L7050",
         "SM-L705F",
         "SM-L705N",
         "SM-L705U"
@@ -63202,6 +63451,7 @@
       "models": [
         "SM-A037U",
         "SM-A037W",
+        "SM-S134DL",
         "SM-S135DL"
       ],
       "firmware_versions": [
@@ -63940,6 +64190,7 @@
       "archive_item": "samsung-opensource-12539",
       "models": [
         "SM-F721B",
+        "SM-F721C",
         "SM-F721J",
         "SM-F721N",
         "SM-F721U",
@@ -64566,7 +64817,8 @@
     {
       "archive_item": "samsung-opensource-12510",
       "models": [
-        "SM-A032F"
+        "SM-A032F",
+        "SM-A032M"
       ],
       "firmware_versions": [
         "A032FXXS7CYA3",
@@ -64674,7 +64926,8 @@
     {
       "archive_item": "samsung-opensource-12506",
       "models": [
-        "SM-S928U"
+        "SM-S928U",
+        "SM-S928U1"
       ],
       "firmware_versions": [
         "S928U1UES3AXFJ",
@@ -65219,6 +65472,8 @@
         "SM-A236E",
         "SM-A236M",
         "SM-A236U",
+        "SM-A236U1",
+        "SM-A236V",
         "SM-S236DL",
         "SM-S237VL"
       ],
@@ -65737,6 +65992,7 @@
         "SM-A536D",
         "SM-A536E",
         "SM-A536J",
+        "SM-A536N",
         "SM-A536U",
         "SM-A536U1",
         "SM-A536V",
@@ -68388,6 +68644,7 @@
       "archive_item": "samsung-opensource-12391",
       "models": [
         "SM-A037F",
+        "SM-A037G",
         "SM-A037M"
       ],
       "firmware_versions": [
@@ -68557,7 +68814,9 @@
     {
       "archive_item": "samsung-opensource-12383",
       "models": [
-        "SM-S901E"
+        "SM-S901E",
+        "SM-S901U",
+        "SM-S901U1"
       ],
       "firmware_versions": [
         "S901EXXS7DXB8",
@@ -68808,7 +69067,9 @@
       "archive_item": "samsung-opensource-12373",
       "models": [
         "SM-X110",
-        "SM-X115N"
+        "SM-X115",
+        "SM-X115N",
+        "SM-X117"
       ],
       "firmware_versions": [
         "X110XXS1BXCC",
@@ -69519,7 +69780,8 @@
     {
       "archive_item": "samsung-opensource-12356",
       "models": [
-        "SM-A556B"
+        "SM-A556B",
+        "SM-A556E"
       ],
       "firmware_versions": [
         "A556BXXS3AXF2",
@@ -69599,6 +69861,7 @@
     {
       "archive_item": "samsung-opensource-12353",
       "models": [
+        "SM-E156B",
         "SM-M156B"
       ],
       "firmware_versions": [
@@ -70431,7 +70694,8 @@
     {
       "archive_item": "samsung-opensource-12314",
       "models": [
-        "SM-A047F"
+        "SM-A047F",
+        "SM-A047M"
       ],
       "firmware_versions": [
         "A047FXXS6DXC2",
@@ -71198,6 +71462,7 @@
       "archive_item": "samsung-opensource-12287",
       "models": [
         "SM-G781B",
+        "SM-G781N",
         "SM-G781U",
         "SM-G781U1",
         "SM-G781V",
@@ -72253,7 +72518,8 @@
         "SM-A135F",
         "SM-A135M",
         "SM-A135N",
-        "SM-A135U"
+        "SM-A135U",
+        "SM-A135U1"
       ],
       "firmware_versions": [
         "A135FXXS6DXA7",
@@ -72488,7 +72754,9 @@
       "models": [
         "SM-S7110",
         "SM-S711J",
-        "SM-S711U"
+        "SM-S711U",
+        "SM-S711U1",
+        "SM-S711W"
       ],
       "firmware_versions": [
         "S7110ZHS2BXB6",
@@ -73361,7 +73629,8 @@
       "models": [
         "SM-A516B",
         "SM-A516N",
-        "SM-A516U"
+        "SM-A516U",
+        "SM-A516U1"
       ],
       "firmware_versions": [
         "A516BXXS8FXA1",
@@ -74969,7 +75238,8 @@
       "models": [
         "SM-A146P",
         "SM-A146U",
-        "SM-A146U1"
+        "SM-A146U1",
+        "SM-A146W"
       ],
       "firmware_versions": [
         "A146PXXS6CXC6",
@@ -76054,7 +76324,8 @@
     {
       "archive_item": "samsung-opensource-12127",
       "models": [
-        "SM-A346B"
+        "SM-A346B",
+        "SM-A346M"
       ],
       "firmware_versions": [
         "A346BXXS5BWL2",
@@ -76331,6 +76602,7 @@
         "SM-X800",
         "SM-X806B",
         "SM-X806E",
+        "SM-X806N",
         "SM-X808U"
       ],
       "firmware_versions": [
@@ -79245,6 +79517,7 @@
       "archive_item": "samsung-opensource-12018",
       "models": [
         "SM-G781B",
+        "SM-G781N",
         "SM-G781U",
         "SM-G781U1",
         "SM-G781V",
@@ -81163,6 +81436,7 @@
     {
       "archive_item": "samsung-opensource-11940",
       "models": [
+        "SM-A146B",
         "SM-A146M"
       ],
       "firmware_versions": [
@@ -84532,8 +84806,10 @@
         "SM-A546E",
         "SM-A546J",
         "SM-A546S",
+        "SM-A546U",
         "SM-A546U1",
-        "SM-A546V"
+        "SM-A546V",
+        "SM-A546W"
       ],
       "firmware_versions": [
         "A546EXXS4AWG4",
@@ -84803,6 +85079,8 @@
       "archive_item": "samsung-opensource-11812",
       "models": [
         "SM-A037U",
+        "SM-A037W",
+        "SM-S134DL",
         "SM-S135DL"
       ],
       "firmware_versions": [
@@ -85165,7 +85443,8 @@
       "models": [
         "SM-A146P",
         "SM-A146U",
-        "SM-A146U1"
+        "SM-A146U1",
+        "SM-A146W"
       ],
       "firmware_versions": [
         "A146PXXS3BWE1",
@@ -85922,6 +86201,7 @@
         "SM-S908D",
         "SM-S908E",
         "SM-S908J",
+        "SM-S908N",
         "SM-S908U",
         "SM-S908U1",
         "SM-S908W"
@@ -86540,6 +86820,7 @@
         "SM-A536B",
         "SM-A536D",
         "SM-A536E",
+        "SM-A536N",
         "SM-A536U",
         "SM-A536U1",
         "SM-A536V",
@@ -87557,7 +87838,8 @@
       "models": [
         "SM-N986D",
         "SM-N986U",
-        "SM-N986U1"
+        "SM-N986U1",
+        "SM-N986W"
       ],
       "firmware_versions": [
         "N986U1UES3HWB7",
@@ -88461,7 +88743,8 @@
       "archive_item": "samsung-opensource-11679",
       "models": [
         "SM-M127F",
-        "SM-M127G"
+        "SM-M127G",
+        "SM-M127N"
       ],
       "firmware_versions": [
         "M127FXXU5DWE1",
@@ -88916,7 +89199,12 @@
     {
       "archive_item": "samsung-opensource-11666",
       "models": [
+        "SM-A2360",
+        "SM-A236B",
+        "SM-A236E",
         "SM-A236M",
+        "SM-A236U",
+        "SM-A236U1",
         "SM-A236V"
       ],
       "firmware_versions": [
@@ -89542,7 +89830,9 @@
     {
       "archive_item": "samsung-opensource-11643",
       "models": [
-        "SM-X900"
+        "SM-X900",
+        "SM-X906B",
+        "SM-X906N"
       ],
       "firmware_versions": [
         "X900XXU3BWB4",
@@ -89604,7 +89894,9 @@
       "archive_item": "samsung-opensource-11640",
       "models": [
         "SM-A146P",
-        "SM-A146U"
+        "SM-A146U",
+        "SM-A146U1",
+        "SM-A146W"
       ],
       "firmware_versions": [
         "A146PXXU1AWAA",
@@ -90188,7 +90480,8 @@
         "SM-T500",
         "SM-T505",
         "SM-T505C",
-        "SM-T505N"
+        "SM-T505N",
+        "SM-T507"
       ],
       "firmware_versions": [
         "T500XXS4CWD1",
@@ -91246,7 +91539,9 @@
         "SM-A536D",
         "SM-A536E",
         "SM-A536U",
-        "SM-A536U1"
+        "SM-A536U1",
+        "SM-A536V",
+        "SM-A536W"
       ],
       "firmware_versions": [
         "A536BXXS5CWB6",
@@ -93670,7 +93965,10 @@
         "SM-A536B",
         "SM-A536E",
         "SM-A536N",
-        "SM-A536U1"
+        "SM-A536U",
+        "SM-A536U1",
+        "SM-A536V",
+        "SM-A536W"
       ],
       "firmware_versions": [
         "A536BXXU4BVKB",
@@ -94080,6 +94378,7 @@
       "models": [
         "SM-G9700",
         "SM-G970U",
+        "SM-G970U1",
         "SM-G970W"
       ],
       "firmware_versions": [
@@ -94929,7 +95228,8 @@
       "archive_item": "samsung-opensource-11418",
       "models": [
         "SM-G986U",
-        "SM-G986U1"
+        "SM-G986U1",
+        "SM-G986W"
       ],
       "firmware_versions": [
         "G986U1UES3GWA1",
@@ -95791,9 +96091,12 @@
     {
       "archive_item": "samsung-opensource-11377",
       "models": [
+        "SM-A5260",
         "SM-A526B",
         "SM-A526D",
-        "SM-A526U1"
+        "SM-A526U",
+        "SM-A526U1",
+        "SM-A526W"
       ],
       "firmware_versions": [
         "A5260ZHU2DWA5",
@@ -96153,7 +96456,11 @@
     {
       "archive_item": "samsung-opensource-11358",
       "models": [
-        "SM-G781B"
+        "SM-G781B",
+        "SM-G781U",
+        "SM-G781U1",
+        "SM-G781V",
+        "SM-G781W"
       ],
       "firmware_versions": [
         "G781BXXS4GWA3",
@@ -96485,7 +96792,8 @@
       "archive_item": "samsung-opensource-11339",
       "models": [
         "SM-N981U",
-        "SM-N981U1"
+        "SM-N981U1",
+        "SM-N981W"
       ],
       "firmware_versions": [
         "N981U1UES3GWA3",

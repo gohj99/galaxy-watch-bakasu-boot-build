@@ -214,7 +214,11 @@ def cached_archive_items(model: str, firmware: str) -> tuple[list[str], dict]:
     index = read_index(INDEX_PATH)
     matches = []
     for entry in index['items']:
-        if model in entry['models'] and firmware in entry['firmware_versions']:
+        # Older indexes derived models only from a ZIP's leading SM-... name.
+        # Shared source ZIPs can be named SM-R930 while listing an R940 build;
+        # the exact firmware prefix is also a reliable model identity here.
+        if (firmware in entry['firmware_versions']
+                and (model in entry['models'] or firmware.startswith(model[3:]))):
             matches.append(entry['archive_item'])
     return matches, index
 
@@ -310,7 +314,7 @@ def read_dependencies(client: Client, item: str, entry: dict) -> dict:
 
 def select_packages(model: str, firmware: str, metadata: dict, row: dict | None,
                     read_overlay) -> dict:
-    """Select only an unambiguous package set within one verified archive item."""
+    """Return available packages from one archive in base/device/update order."""
     files = original_zip_files(metadata)
     names = [f['name'] for f in files]
     if len(set(names)) != len(names):
@@ -325,43 +329,68 @@ def select_packages(model: str, firmware: str, metadata: dict, row: dict | None,
     exact_devices = [f for f in devices if firmware_in_name(firmware, f['name'])]
     devices = exact_devices or [f for f in devices if not re.search(
         r'_[A-Z0-9]{8,40}(?:_|\.zip)', re.split('_opensource', f['name'], flags=re.I)[-1], re.I)]
-    updates = [f for f in exact if f not in devices and not f['name'].lower().endswith('_dts.zip')]
-    if len(devices) > 1 or len(updates) > 1:
-        raise ValueError('型号适配包或固件更新包有多个候选，无法自动确定合并顺序。')
-    if not bases:
-        raise ValueError('该归档没有可识别的完整基础包（*_Opensource.zip），不能把增量包当成完整源码。')
+    updates = [f for f in exact if f not in bases and not f['name'].lower().endswith('_dts.zip')]
+    bases = sorted(bases, key=lambda f: f['name'].casefold())
+    devices = sorted(devices, key=lambda f: f['name'].casefold())
+    updates = sorted(updates, key=lambda f: f['name'].casefold())
+
     overlays = [(f, 'device') for f in devices] + [(f, 'update') for f in updates]
     evidence = {f['name']: read_overlay(f) for f, _ in overlays}
     dependencies = sorted({version for e in evidence.values() for version in e['base_versions']})
+    dependency_warnings = []
     if len(dependencies) > 1:
-        raise ValueError('适配包和更新包要求不同的基础版本，需人工检查：' + ', '.join(dependencies))
-    if dependencies:
-        bases = [f for f in bases if dependencies[0].startswith(f['name'].split('_', 1)[0][3:])]
-        if row and dependencies[0] not in row['versions']:
-            raise ValueError('README 要求的基础版本不在该三星条目的版本列表中：' + dependencies[0])
-    elif len(bases) > 1:
-        bases = [f for f in bases if model_in_package(model, f['name'])]
-    if len(bases) != 1:
-        raise ValueError('无法唯一确定 README 所需的完整基础包。')
-    if not devices and not model_in_package(model, bases[0]['name']):
-        raise ValueError('基础包属于其他型号，归档缺少目标型号的明确适配包。')
-    if any(f not in [entry for entry, _ in overlays] for f in exact):
-        raise ValueError('有完整固件版本匹配的文件无法归类，需人工确认依赖。')
+        dependency_warnings.append('归档内源码包声明了多个基础版本：' + ', '.join(dependencies))
+    if row:
+        unlisted = [version for version in dependencies if version not in row['versions']]
+        if unlisted:
+            dependency_warnings.append('README 基础版本未全部列在三星搜索结果中：' + ', '.join(unlisted))
+
+    # Narrow multiple base candidates when README dependencies or an exact
+    # model-specific base identify them. If the archive still has several,
+    # report all of them rather than discarding an otherwise useful archive.
+    if len(bases) > 1 and dependencies:
+        compatible = [f for f in bases if any(
+            version.startswith(f['name'].split('_', 1)[0][3:]) for version in dependencies)]
+        if compatible:
+            bases = compatible
+    if len(bases) > 1:
+        model_bases = [f for f in bases if model_in_package(model, f['name'])]
+        if model_bases:
+            bases = model_bases
+    bases = sorted(bases, key=lambda f: f['name'].casefold())
+
+    selected = [(f, 'base') for f in bases] + overlays
+    if not selected:
+        raise ValueError('該歸檔沒有可輸出的基礎包、型號包或匹配固件更新包。')
     item = metadata['metadata']['identifier']
     packages = []
-    for f, role in [(bases[0], 'base'), *overlays]:
+    for f, role in selected:
         packages.append({'role': role, 'name': f['name'], 'url': file_url(item, f['name']),
                          'bytes': int(f.get('size', 0)), 'sha1': f.get('sha1'),
                          'dependency_evidence': evidence.get(f['name'])})
-    notes = ['链接与文件名来自 Archive.org 实际文件清单；顺序为基础包、型号适配包、精确版本更新包。',
-             '只分析源码链接及 README 依赖；完整源码内容、可编译性与实机兼容性尚未由本次查找验证。']
+    present_roles = {role for _, role in selected}
+    missing_roles = [role for role in ('base', 'device', 'update') if role not in present_roles]
+    role_names = {'base': '完整基础包', 'device': '型号适配包', 'update': '匹配固件更新包'}
+    notes = ['只返回当前归档里可识别的包，顺序为完整基础包、型号适配包、匹配固件更新包；缺少类型不会阻止输出。',
+             '完整源码内容、包间兼容性、可编译性与实机兼容性尚未由本次查找验证。']
+    if missing_roles:
+        notes.append('该归档未提供：' + '、'.join(role_names[role] for role in missing_roles) + '。')
+    if not updates:
+        notes.append('归档中没有文件名精确包含该固件版本的更新包；仅列出可识别的其他包。')
+    if len(bases) > 1:
+        notes.append('归档含多个基础包，均已列出，请按源码说明核对。')
+    if len(devices) > 1:
+        notes.append('归档含多个目标型号适配包，均已列出，请核对地区与版本。')
+    notes.extend(dependency_warnings)
     if not row:
         notes.append('未使用三星实时版本表；固件版本匹配依据为归档中的完整文件名。')
     if not dependencies:
         notes.append('未识别到 README 基础版本依赖；包顺序依据文件名分类，请核对源包说明。')
     return {'archive_item': item, 'archive_url': f'{ARCHIVE}/details/{item}',
             'metadata_url': f'{ARCHIVE}/metadata/{item}', 'base_versions': dependencies,
-            'packages': packages, 'source_urls': ';'.join(p['url'] for p in packages), 'notes': notes}
+            'packages': packages, 'source_urls': ';'.join(p['url'] for p in packages),
+            'missing_roles': missing_roles, 'dependency_warnings': dependency_warnings,
+            'notes': notes}
 
 
 def resolve(client: Client, model: str, firmware: str, item: str, report: dict) -> dict:

@@ -72,6 +72,14 @@ class SourceLinkTests(unittest.TestCase):
             items, _ = cached_archive_items('SM-L315F', 'L315FXXS3BZZ9')
         self.assertEqual(items, [])
 
+    def test_cached_archive_matches_firmware_model_when_archive_prefix_is_another_model(self):
+        index = {'schema_version': 2, 'generated_at': '2026-01-01T00:00:00+00:00',
+                 'item_count': 1, 'items': [{'archive_item': 'samsung-opensource-14113',
+                 'models': ['SM-R930'], 'firmware_versions': ['R940XXS2CZF5'], 'files': []}]}
+        with patch('find_source_links.read_index', return_value=index):
+            items, _ = cached_archive_items('SM-R940', 'R940XXS2CZF5')
+        self.assertEqual(items, ['samsung-opensource-14113'])
+
     def test_cached_index_resolves_without_online_archive_lookup(self):
         files = [
             {'name': name, 'source': 'original', 'size': '495466'}
@@ -92,6 +100,27 @@ class SourceLinkTests(unittest.TestCase):
                 patch('find_source_links.read_dependencies', side_effect=lambda _client, _item, entry: dependency(entry)):
             result = resolve(OfflineClient(), 'SM-L315F', 'L315FXXS3BZF4', '', report)
         self.assertEqual(result['archive_item'], 'samsung-opensource-14120')
+        self.assertEqual(report['discovery']['method'], 'local_archive_index')
+
+    def test_cached_aggregate_firmware_returns_available_update_without_base(self):
+        update = 'SM-R930_Opensource_R940XXS2CZF5_R945XXS2CZF5.zip'
+        files = [{'name': update, 'source': 'original', 'size': '495466'}]
+        index = {'schema_version': 2, 'generated_at': '2026-01-01T00:00:00+00:00',
+                 'item_count': 1, 'items': [{'archive_item': 'samsung-opensource-14113',
+                 'models': ['SM-R930'], 'firmware_versions': ['R940XXS2CZF5'], 'files': files}]}
+
+        class OfflineClient:
+            def read(self, *_args, **_kwargs):
+                raise AssertionError('cached exact firmware must not scan Archive.org')
+            def metadata(self, _item):
+                raise AssertionError('cached file listing should be used')
+
+        report = {}
+        with patch('find_source_links.cached_archive_items', return_value=(['samsung-opensource-14113'], index)), \
+                patch('find_source_links.read_dependencies', side_effect=lambda *_args: dependency({})):
+            result = resolve(OfflineClient(), 'SM-R940', 'R940XXS2CZF5', '', report)
+        self.assertEqual([package['role'] for package in result['packages']], ['update'])
+        self.assertEqual(result['missing_roles'], ['base', 'device'])
         self.assertEqual(report['discovery']['method'], 'local_archive_index')
 
     def test_previous_build_does_not_select_newer_patch(self):
@@ -122,34 +151,48 @@ class SourceLinkTests(unittest.TestCase):
             result = select_packages(model, version, metadata(BASE, name, UPDATE), None, dependency)
             self.assertEqual(result['packages'][1]['name'], name)
 
-    def test_missing_or_private_target_dts_is_rejected(self):
-        for catalog in (metadata(BASE, UPDATE), metadata(BASE, DEVICE, UPDATE)):
-            if len(catalog['files']) == 3:
-                catalog['files'][1]['private'] = 'true'
-            with self.assertRaisesRegex(ValueError, '缺少目标型号'):
-                self.select(catalog=catalog)
+    def test_missing_or_private_target_dts_does_not_block_available_packages(self):
+        no_device = self.select(catalog=metadata(BASE, UPDATE))
+        self.assertEqual([p['role'] for p in no_device['packages']], ['base', 'update'])
+        self.assertIn('device', no_device['missing_roles'])
 
-    def test_overlay_alone_is_not_a_complete_package(self):
-        with self.assertRaisesRegex(ValueError, '完整基础包'):
-            self.select(catalog=metadata(DEVICE, UPDATE))
+        private_device = metadata(BASE, DEVICE, UPDATE)
+        private_device['files'][1]['private'] = 'true'
+        result = self.select(catalog=private_device)
+        self.assertEqual([p['role'] for p in result['packages']], ['base', 'update'])
+        self.assertIn('device', result['missing_roles'])
 
-    def test_multiple_firmware_matches_fail(self):
-        with self.assertRaisesRegex(ValueError, '多个候选'):
-            self.select(catalog=metadata(BASE, DEVICE, UPDATE, 'SM-L315F_Opensource_L315FXXS3BZF4_diff.zip'))
+    def test_overlay_only_archive_returns_available_packages(self):
+        result = self.select(catalog=metadata(DEVICE, UPDATE))
+        self.assertEqual([p['role'] for p in result['packages']], ['device', 'update'])
+        self.assertEqual(result['missing_roles'], ['base'])
+        update_only = self.select(catalog=metadata(UPDATE))
+        self.assertEqual([p['role'] for p in update_only['packages']], ['update'])
+        self.assertEqual(update_only['missing_roles'], ['base', 'device'])
+
+    def test_all_matching_update_files_are_returned_in_deterministic_order(self):
+        updates = [f'SM-L305U_Opensource_L315FXXS3BZF4_diff_{index}.zip'
+                   for index in range(4)]
+        result = self.select(catalog=metadata(*updates, BASE, DEVICE))
+        self.assertEqual([p['role'] for p in result['packages']],
+                         ['base', 'device', 'update', 'update', 'update', 'update'])
+        self.assertEqual([p['name'] for p in result['packages'][2:]], sorted(updates, key=str.casefold))
 
     def test_readme_dependency_can_select_between_base_packages(self):
         result = self.select(catalog=metadata(BASE, 'SM-L700_Opensource.zip', DEVICE, UPDATE))
         self.assertEqual(result['packages'][0]['name'], BASE)
 
-    def test_inconsistent_base_dependencies_fail(self):
+    def test_inconsistent_base_dependencies_are_reported_without_dropping_packages(self):
         def inconsistent(entry):
             return {'readmes': [], 'base_versions': ['L305USQU3BZB4' if entry['name'] == DEVICE else 'L305USQU1AXFA']}
-        with self.assertRaisesRegex(ValueError, '不同的基础版本'):
-            select_packages('SM-L315F', 'L315FXXS3BZF4', self.catalog, ROW, inconsistent)
+        result = select_packages('SM-L315F', 'L315FXXS3BZF4', self.catalog, ROW, inconsistent)
+        self.assertEqual([p['role'] for p in result['packages']], ['base', 'device', 'update'])
+        self.assertTrue(result['dependency_warnings'])
 
-    def test_readme_base_must_belong_to_official_row(self):
-        with self.assertRaisesRegex(ValueError, '不在该三星条目'):
-            self.select(row=ROW | {'versions': []})
+    def test_readme_base_outside_official_row_is_reported_as_a_warning(self):
+        result = self.select(row=ROW | {'versions': []})
+        self.assertTrue(any('未全部列在三星搜索结果中' in warning
+                            for warning in result['dependency_warnings']))
 
     def test_samsung_search_ignores_mobile_duplicates_and_other_models(self):
         document = '''<table><tr>
@@ -210,7 +253,8 @@ class SourceLinkTests(unittest.TestCase):
                 return catalog
         report = {}
         client = FakeClient()
-        with patch('find_source_links.read_dependencies', side_effect=lambda *args: dependency(args[-1])):
+        with patch('find_source_links.cached_archive_items', return_value=([], {'items': []})), \
+                patch('find_source_links.read_dependencies', side_effect=lambda *args: dependency(args[-1])):
             result = resolve(client, 'SM-L315F', 'L315FXXS3BZF4', '', report)
         self.assertEqual(client.item, 'samsung-opensource-14120')
         self.assertEqual([p['name'] for p in result['packages']], [BASE, DEVICE, UPDATE])
@@ -250,7 +294,8 @@ class SourceLinkTests(unittest.TestCase):
             def metadata(self, _):
                 return catalog
         report = {}
-        with patch('find_source_links.archive_hint_items', return_value=[]), \
+        with patch('find_source_links.cached_archive_items', return_value=([], {'items': []})), \
+                patch('find_source_links.archive_hint_items', return_value=[]), \
                 patch('find_source_links.read_dependencies', side_effect=lambda *args: dependency(args[-1])):
             result = resolve(FakeClient(), 'SM-L315F', 'L315FXXS3BZF4', '', report)
         self.assertTrue(report['archive_scan']['complete'])

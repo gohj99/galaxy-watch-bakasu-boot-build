@@ -11,23 +11,58 @@ INDEX_PATH = Path(__file__).resolve().parents[1] / 'data/archive-source-index.js
 ITEM_RE = re.compile(r'samsung-opensource-\d+')
 MODEL_RE = re.compile(r'SM-[A-Z0-9]{3,16}')
 TOKEN_RE = re.compile(r'[A-Z][A-Z0-9]{7,39}')
+MODEL_CODE_RE = re.compile(r'[A-Z]\d{3,4}[A-Z0-9]{0,2}')
+
+
+def models_from_firmware(versions: list[str], known_models: set[str] | None = None) -> set[str]:
+    """Infer model identities from build tokens, including aggregate source ZIPs.
+
+    Samsung often names a shared source ZIP after one model (for example
+    SM-R930) while listing firmware builds for several related models inside
+    the same filename. Firmware codes therefore carry additional model data.
+    """
+    known_models = known_models or set()
+    result = set()
+    for firmware in versions:
+        candidates = [model for model in known_models
+                      if firmware.startswith(model[3:])]
+        if candidates:
+            longest = max(len(model[3:]) for model in candidates)
+            result.update(model for model in candidates if len(model[3:]) == longest)
+            continue
+        prefix, marker, _ = firmware.partition('XX')
+        if marker and MODEL_CODE_RE.fullmatch(prefix):
+            result.add('SM-' + prefix)
+    return result
+
+
+def enrich_index_models(index: dict) -> dict:
+    """Fill model aliases from indexed firmware tokens without network access."""
+    items = index['items']
+    known_models = {model for item in items for model in item['models']}
+    known_models.update(model for item in items
+                        for model in models_from_firmware(item['firmware_versions']))
+    for item in items:
+        item['models'] = sorted(set(item['models']) |
+                                models_from_firmware(item['firmware_versions'], known_models))
+    return index
 
 
 def file_identity(name: str) -> tuple[list[str], list[str]]:
     """Extract Samsung model and complete firmware tokens from a ZIP name."""
     upper = name.upper()
-    models = sorted(set(MODEL_RE.findall(upper)))
+    models = set(MODEL_RE.findall(upper))
     package_prefix = re.split(r'_OPENSOURCE', upper, maxsplit=1)[0]
     for token in package_prefix.split('_')[1:]:
         if re.fullmatch(r'[A-Z]\d{3,4}[A-Z0-9]{0,2}', token):
-            models.append('SM-' + token)
-    models = sorted(set(models))
+            models.add('SM-' + token)
     versions = []
     for token in re.split(r'[^A-Z0-9-]+', upper):
         if token.startswith('SM-') or not TOKEN_RE.fullmatch(token) or not any(c.isdigit() for c in token):
             continue
         versions.append(token)
-    return models, sorted(set(versions))
+    models.update(models_from_firmware(versions))
+    return sorted(models), sorted(set(versions))
 
 
 def validate_index(data: object) -> dict:
@@ -58,7 +93,7 @@ def validate_index(data: object) -> dict:
 
 def read_index(path: Path = INDEX_PATH) -> dict:
     try:
-        return validate_index(json.loads(path.read_text(encoding='utf-8')))
+        return enrich_index_models(validate_index(json.loads(path.read_text(encoding='utf-8'))))
     except json.JSONDecodeError as error:
         raise ValueError('Archive.org 本地索引 JSON 无法解析。') from error
 
@@ -108,6 +143,7 @@ def build_index(client, generated_at: str, workers: int = 16) -> dict:
     items = [{'archive_item': item_id, **records[item_id]} for item_id in item_ids]
     result = {'schema_version': INDEX_SCHEMA_VERSION, 'generated_at': generated_at,
               'item_count': len(items), 'items': items}
+    enrich_index_models(result)
     return validate_index(result)
 
 

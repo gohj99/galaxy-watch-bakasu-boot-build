@@ -100,11 +100,11 @@ base64 -w 0 "$HOME/.gw-signing/gw-avb-rsa4096.pem"
 | `firmware` | `L315FXXS3BZF4` | 完整构建号，精确匹配，不自动替换为更新版本 |
 | `archive_item` | 留空 | 自动查询三星索引；失败时自动从 Archive.org 查找。也可填写 `samsung-opensource-14120`、`14120` 或对应的 Archive.org 详情链接，跳过三星搜索直接定位 |
 
-运行的 **Summary** 显示按“完整基础包 → 型号适配包 → 固件版本更新包”排列的下载链接，以及一行英文分号分隔的 `source_urls`。将这一行直接复制到下面的编译 Action。分析报告和 `source-urls.txt` 同时上传到该次运行的 Artifacts，不需要 AVB 签名 Secret。
+运行的 **Summary** 显示当前归档里能找到的源码包，以及一行英文分号分隔的 `source_urls`。顺序固定为“完整基础包 → 型号适配包 → 匹配固件更新包”；缺少某一类不会阻止输出，多个匹配的更新包会全部列出。结果只组合当前归档中的文件，不会跨归档拼接。将生成的链接复制到下面的编译 Action 前，请核对 Summary 中标出的缺项和 README 基础版本。分析报告和 `source-urls.txt` 同时上传到该次运行的 Artifacts，不需要 AVB 签名 Secret。
 
 例如 `SM-L315F` / `L315FXXS3BZF4` 对应 Archive.org 的 [`samsung-opensource-14120`](https://archive.org/details/samsung-opensource-14120)，选择基础包 `SM-L305U_Opensource.zip`、型号包 `SM-L315F_EUR_Opensource_dts.zip`，再选择文件名中精确包含 `L315FXXS3BZF4` 的更新包。不会把同条目中较早的 BZE1 更新包一起加入。
 
-脚本读取三星公开搜索表和 Archive.org 的实际文件清单，读取小于等于 16 MiB 的型号／更新 ZIP 中的 README，核对其基础版本依赖及 Archive 提供的大小、校验值。不会下载完整基础源码包或编译内核。只识别可明确分类的基础、DTS、更新包；缺少基础包、型号适配包、版本不匹配、依赖冲突、多个候选或请求失败时，在 Summary 中说明原因并使任务失败，不生成猜测的链接。指定 `archive_item` 时跳过三星搜索，完整固件版本必须出现在归档文件名中。
+脚本读取三星公开搜索表和 Archive.org 的实际文件清单，读取小于等于 16 MiB 的型号／更新 ZIP 中的 README，记录其基础版本依赖及 Archive 提供的大小、校验值。不会下载完整基础源码包或编译内核。缺少基础包、型号 DTS 包或固件更新包时，会列出当前归档实际提供的其他包；同一归档中有多个目标 DTS 或匹配更新包时会按文件名排序并列出。README 基础版本不一致或不在三星搜索结果中时，会在 Summary 中警告，不再丢弃该归档。索引会从固件构建号补齐共享源码归档的机型别名；旧缓存读取时也会补齐。指定 `archive_item` 时跳过三星搜索，固件版本必须出现在归档文件名中；自动查找时，三星索引若明确列出该版本，即使归档没有对应更新 ZIP，也会返回该归档中其余可识别的包。
 
 三星站点返回 520、其他 5xx、403 或验证页面时，不再直接停止。脚本会先尝试已记录的型号归档线索（`data/archive-source-hints.json`），重新读取在线文件清单并精确核对完整版本；线索未命中时，再扫描 Archive.org 三星开源集合的文件索引。扫描有 10 分钟预算，必须完整扫描且没有请求错误才采用结果；扫描中断或仍无法匹配时，可填写 `archive_item` 缩小范围。成功回退后，Summary 会说明来源并折叠显示三星请求失败详情。
 
