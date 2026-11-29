@@ -1,8 +1,24 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-28T10:39:42+00:00",
-  "item_count": 5065,
+  "generated_at": "2026-11-29T10:42:38+00:00",
+  "item_count": 5070,
   "items": [
+    {
+      "archive_item": "samsung-opensource-14374",
+      "models": [
+        "SM-S948B"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-S948B_17_Opensource.zip",
+          "size": 524041592,
+          "sha1": "8e07679da78589e45b31fbce1872292f1c61838e",
+          "md5": "62130900854fde6d63c5c74abdf352fe",
+          "source": "original"
+        }
+      ]
+    },
     {
       "archive_item": "samsung-opensource-14373",
       "models": [
@@ -57073,15 +57089,27 @@
     {
       "archive_item": "samsung-opensource-12816",
       "models": [
-        "SM-A127F"
+        "SM-A127F",
+        "SM-A127M"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "A127FXXSDDXJ1",
+        "A127MUBSEDXJ1",
+        "A127MUBSEDXJ2"
+      ],
       "files": [
         {
-          "name": "SM-A127F_SWA_13_Opensource.zip",
+          "name": "SM-A127F_13_Opensource.zip",
           "size": 242026746,
           "sha1": "1126320aa9d2d767c9459af6ee6018e4fae8cb29",
           "md5": "48734b11c69cd4c9ee91df65137253dc",
+          "source": "original"
+        },
+        {
+          "name": "SM-A127F_13_Opensource_A127FXXSDDXJ1_A127MUBSEDXJ2_A127MUBSEDXJ1.zip",
+          "size": 4263,
+          "sha1": "4bcb9226d197740648f096133478e7d249c94ee8",
+          "md5": "5a5d1e4befa40f3135921004f06ab565",
           "source": "original"
         }
       ]
@@ -74066,29 +74094,62 @@
         "SM-A127M"
       ],
       "firmware_versions": [
+        "A127FXXSBDXD1",
+        "A127FXXSBDXD2",
+        "A127FXXSCDXE1",
+        "A127FXXSCDXE2",
+        "A127FXXSCDXE3",
+        "A127FXXSCDXE4",
+        "A127FXXUADWK1",
+        "A127FZHSBDXD2",
+        "A127FZHSCDXE2",
         "A127MUBSCDXD2",
-        "A127MUBSDDXE2"
+        "A127MUBSDDXE1",
+        "A127MUBSDDXE2",
+        "A127MUBUBDWK2",
+        "A127MUBUBDXD1"
       ],
       "files": [
         {
-          "name": "SM-A127F_SWA_13_Opensource.zip",
+          "name": "SM-A127F_13_Opensource.zip",
           "size": 241968072,
           "sha1": "1b7c8e6d8be0399d2409573dda0991e5e5e6fad5",
           "md5": "2b0a0e5ba46a407e889f0034fe9e8cc1",
           "source": "original"
         },
         {
-          "name": "SM-A127M_LATIN_13_Opensource_A127MUBSCDXD2.zip",
-          "size": 308238,
-          "sha1": "9e04729beea530f2a5bc9088663a713034c0eb48",
-          "md5": "f7461f11273a58b9df7b2012a3d140c8",
+          "name": "SM-A127F_13_Opensource_A127FXXSBDXD1_A127MUBSCDXD2_A127MUBUBDXD1.zip",
+          "size": 258650,
+          "sha1": "82cd5644c7776874f5d96053be1f1d13c97f28bc",
+          "md5": "b4db1ea1de81961b2cedf9981120a79a",
           "source": "original"
         },
         {
-          "name": "SM-A127M_LATIN_13_Opensource_A127MUBSDDXE2.zip",
-          "size": 334487,
-          "sha1": "9c0f22d63b14696658996ad8b7bb5215d448a435",
-          "md5": "86926cb8de0e99ef563d9fc98f957094",
+          "name": "SM-A127F_13_Opensource_A127FXXSBDXD2_A127FZHSBDXD2.zip",
+          "size": 255678,
+          "sha1": "edc5f8dabf21879bcf125faf0cadb49dcbfed1d4",
+          "md5": "7e56f5adc88b4932fc937b5326435cea",
+          "source": "original"
+        },
+        {
+          "name": "SM-A127F_13_Opensource_A127FXXSCDXE1_A127MUBSDDXE2_A127MUBSDDXE1.zip",
+          "size": 282410,
+          "sha1": "89e469b97762718e1fd1d97fe19eca3dc3daa3b8",
+          "md5": "137aec2fe7121723acf3b75e6878c8a0",
+          "source": "original"
+        },
+        {
+          "name": "SM-A127F_13_Opensource_A127FXXSCDXE4_A127FXXSCDXE2_A127FZHSCDXE2_A127FXXSCDXE3.zip",
+          "size": 279353,
+          "sha1": "9a0d0dca35e18c256f66f890f7722aadf19be4fb",
+          "md5": "560a2680325159adeebc16413fb00685",
+          "source": "original"
+        },
+        {
+          "name": "SM-A127F_13_Opensource_A127FXXUADWK1_A127MUBUBDWK2.zip",
+          "size": 4267,
+          "sha1": "663b37c9074806549bab2e6bdc09a28d326e2b76",
+          "md5": "7393c275eb07a5f4318c1a0a94a8a64c",
           "source": "original"
         }
       ]
@@ -79059,7 +79120,7 @@
       "firmware_versions": [],
       "files": [
         {
-          "name": "SM-A127F_SWA_13_Opensource.zip",
+          "name": "SM-A127F_13_Opensource.zip",
           "size": 242064594,
           "sha1": "3ba77591e47dc07a85231520b4665f53eeb473d1",
           "md5": "0a52424c615ad9e69570082f692bb042",
@@ -85848,28 +85909,36 @@
       ],
       "firmware_versions": [
         "A127MUBSBDWI1",
+        "A127MUBSBDWK1",
         "A127MUBUADWF1"
       ],
       "files": [
         {
-          "name": "SM-A127F_CIS_13_Opensource.zip",
+          "name": "SM-A127F_13_Opensource.zip",
           "size": 242020182,
           "sha1": "45f920acbe6672bd1282a48d2bfa23e12661fd71",
           "md5": "fa81edaab29e477b7a6e2208800e5bd8",
           "source": "original"
         },
         {
-          "name": "SM-A127M_LATIN_13_Opensource_A127MUBSBDWI1.zip",
-          "size": 294296,
-          "sha1": "88e4632b33ccbfaf909747bcb3f3aa7a4b30fdb7",
-          "md5": "3388f39954173e86c0c2c3a88b6da35c",
+          "name": "SM-A127M_13_Opensource_A127MUBSBDWI1.zip",
+          "size": 242674,
+          "sha1": "dc3be6950de13dddcdbe7dc5a442e63bd775b58c",
+          "md5": "e351c0dae75149cca38b09a447efd5a2",
           "source": "original"
         },
         {
-          "name": "SM-A127M_LATIN_13_Opensource_A127MUBUADWF1.zip",
-          "size": 172867,
-          "sha1": "fdb4af75f162cb91e9c4502ec3020b0b9e9d2f2d",
-          "md5": "2299eff73ef94152828ef34bc5892e6e",
+          "name": "SM-A127M_13_Opensource_A127MUBSBDWK1.zip",
+          "size": 690380,
+          "sha1": "8a8029f3d987f96f9c606437c81e71d68181b76a",
+          "md5": "b561a8dc364baacf0b196923f120b6e9",
+          "source": "original"
+        },
+        {
+          "name": "SM-A127M_13_Opensource_A127MUBUADWF1.zip",
+          "size": 160792,
+          "sha1": "89d8fda4b57d343824bd5837b99c4a1cd7a908fd",
+          "md5": "208ef4facc6ddf94dc30aa58596cba3e",
           "source": "original"
         }
       ]
@@ -121701,6 +121770,22 @@
       ]
     },
     {
+      "archive_item": "samsung-opensource-9518",
+      "models": [
+        "SM-M105M"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-M105M_LATIN_QQ_Opensource.zip",
+          "size": 183024376,
+          "sha1": "7a569ec91ee6be12e062ed8ac5cf4244998b867e",
+          "md5": "25119f592a7dc323ab00c6c7e80a2b8c",
+          "source": "original"
+        }
+      ]
+    },
+    {
       "archive_item": "samsung-opensource-9515",
       "models": [],
       "firmware_versions": [],
@@ -123904,6 +123989,22 @@
       ]
     },
     {
+      "archive_item": "samsung-opensource-7890",
+      "models": [
+        "SM-G9009D"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-G9009D_CHN_MM_Opensource.zip",
+          "size": 207968667,
+          "sha1": "25ec3a232dc15bb8ee71abdc1b12d57c7d0f8ee0",
+          "md5": "1b14b34ff08e0275577d0845cc54db47",
+          "source": "original"
+        }
+      ]
+    },
+    {
       "archive_item": "samsung-opensource-7887",
       "models": [
         "SM-N910C"
@@ -124569,6 +124670,22 @@
           "size": 181330660,
           "sha1": "56e1aaad68ebeaf63c1e40b37bced9ba2f48a4bb",
           "md5": "3ea7acc540f629d4f4b249069c1d6f08",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-7560",
+      "models": [
+        "SM-G9298"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-G9298_CHN_MM_Opensource.zip",
+          "size": 220212748,
+          "sha1": "ec35c70cf734471d92649bb229f2db6dfda24119",
+          "md5": "bf107a71e7a23a12857b87775a266f0a",
           "source": "original"
         }
       ]
@@ -127030,6 +127147,22 @@
       "models": [],
       "firmware_versions": [],
       "files": []
+    },
+    {
+      "archive_item": "samsung-opensource-5430",
+      "models": [
+        "SM-N910S"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-N910S_KK_Opensource.zip",
+          "size": 270755484,
+          "sha1": "5554677996ebd82ee63bbd4adaf85c8974e3b01d",
+          "md5": "85ea12bca190cbec72a2b7f846b1bd3b",
+          "source": "original"
+        }
+      ]
     },
     {
       "archive_item": "samsung-opensource-5426",
