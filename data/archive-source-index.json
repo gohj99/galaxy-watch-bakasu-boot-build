@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T10:42:38+00:00",
-  "item_count": 5070,
+  "generated_at": "2026-11-30T11:56:36+00:00",
+  "item_count": 5072,
   "items": [
     {
       "archive_item": "samsung-opensource-14374",
@@ -58547,6 +58547,12 @@
     },
     {
       "archive_item": "samsung-opensource-12762",
+      "models": [],
+      "firmware_versions": [],
+      "files": []
+    },
+    {
+      "archive_item": "samsung-opensource-12761",
       "models": [],
       "firmware_versions": [],
       "files": []
@@ -123936,6 +123942,22 @@
           "size": 261127806,
           "sha1": "162ec25c22ccf84e6335b9e3e0872d6fecedad39",
           "md5": "83bb4a4a2a3d5a3586bbc495c63910ea",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-7943",
+      "models": [
+        "SM-G935V"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-G935V_NA_OO_Opensource.zip",
+          "size": 204041687,
+          "sha1": "f51cb49694fdeb444e8ed6a5290bb3bda6d40795",
+          "md5": "a2baf7ef3f271d977c0a6a010412a216",
           "source": "original"
         }
       ]
