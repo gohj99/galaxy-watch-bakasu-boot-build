@@ -23,6 +23,8 @@ Name: AVB_PRIVATE_KEY_B64
 Value: 未加密 RSA-4096 PEM 私钥的 Base64 文本
 ```
 
+也可以使用[签名密钥生成页面](https://gohj99.github.io/galaxy-watch-bakasu-boot-build/)，在浏览器中生成 RSA-4096 密钥，然后将生成的私钥 Base64 文本填入 `AVB_PRIVATE_KEY_B64`。
+
 可使用英文版中的 PowerShell 命令生成密钥并复制 Base64。将完整文本粘贴到 `AVB_PRIVATE_KEY_B64`。不要把 PEM 文件或 Base64 提交到仓库。未勾选不签名选项时必须配置此 Secret。
 
 ### 3. 查找三星源码直链

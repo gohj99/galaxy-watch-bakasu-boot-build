@@ -23,6 +23,8 @@ Name: AVB_PRIVATE_KEY_B64
 Value: Base64 of an unencrypted RSA-4096 PEM private key
 ```
 
+You can also use the [signing key generator](https://gohj99.github.io/galaxy-watch-bakasu-boot-build/) to generate an RSA-4096 key in your browser, then copy the generated private key Base64 value into `AVB_PRIVATE_KEY_B64`.
+
 PowerShell example:
 
 ```powershell
