@@ -94,7 +94,8 @@ def collect(work: Path, destination: Path, summary: Path | None = None,
             ap_tar_md5_output: Path | None = None):
     destination.mkdir(parents=True, exist_ok=True)
     reports = ['source-manifest.json', 'bakasu.json', 'prepare.json', 'config-check.json',
-               'compile.json', 'module-trust.json', 'abi-symbols-gw8.json']
+               'compile.json', 'module-trust.json', 'module-protection.json', 'module-abi.json',
+               'abi-symbols-gw8.json']
     for name in reports:
         if (work / name).is_file():
             shutil.copyfile(work / name, destination / name)
