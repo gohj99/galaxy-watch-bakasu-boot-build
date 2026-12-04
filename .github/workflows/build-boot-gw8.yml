@@ -4,28 +4,28 @@ on:
   workflow_dispatch:
     inputs:
       boot_url:
-        description: '原厂 boot 下载直链（.img / .img.lz4 / .img.gz）'
+        description: 'Stock boot direct URL (.img / .img.lz4 / .img.gz) / 原厂 boot 下载直链（.img / .img.lz4 / .img.gz）'
         required: true
         type: string
       source_urls:
-        description: '源码包直链，用英文分号 ; 分隔，完整基础包在前，型号包/更新包依次在后'
+        description: 'Source archive direct URLs, separated by semicolons (;): full base archive first, then model/update archives in order / 源码包直链，用英文分号 ; 分隔，完整基础包在前，型号包/更新包依次在后'
         required: true
         type: string
       bakasu_repository:
-        description: 'BakaSU 仓库（可选，owner/repo 或 HTTPS 地址；留空为 Baka-SU/BakaSU）'
+        description: 'BakaSU repository (optional, owner/repo or HTTPS URL; leave blank for Baka-SU/BakaSU) / BakaSU 仓库（可选，owner/repo 或 HTTPS 地址；留空为 Baka-SU/BakaSU）'
         required: false
         type: string
       bakasu_ref:
-        description: 'BakaSU commit / 分支 / tag（可选；留空为所选仓库默认分支最新提交）'
+        description: 'BakaSU commit, branch or tag (optional; leave blank for the latest commit on the selected repository default branch) / BakaSU commit / 分支 / tag（可选；留空为所选仓库默认分支最新提交）'
         required: false
         type: string
       unsigned:
-        description: '不签名（不推荐）：仅输出 boot-unsign 镜像，保留三星尾部/模块证书，补零至原大小，不生成 AVB、LZ4 或 tar。未勾选时同时输出签名版和未签名版，并额外生成 boot.img.lz4 与单独的 AP_日期_时间.tar.md5 工件；须在 Settings → Secrets and variables → Actions 的 Secrets 中添加 AVB_PRIVATE_KEY_B64，内容为 RSA-4096 私钥 PEM 的 Base64，缺失或无效会导致失败。'
+        description: 'Unsigned (not recommended; may fail; output may be incomplete): output only boot-unsign.img; AVB_PRIVATE_KEY_B64 is required when unchecked (see README) / 不签名（不推荐且可能失败且不完整）：仅输出 boot-unsign.img，未勾选时必须配置 AVB_PRIVATE_KEY_B64（详见README）'
         required: true
         default: false
         type: boolean
       toolchain_url:
-        description: 'clang 工具链直链（可选；默认按源码 CLANG_VERSION 自动下载）'
+        description: 'Clang toolchain direct URL (optional; automatically downloaded using the source CLANG_VERSION by default) / Clang 工具链直链（可选；默认按源码 CLANG_VERSION 自动下载）'
         required: false
         type: string
 
@@ -34,6 +34,7 @@ permissions:
 
 jobs:
   build:
+    name: Build boot image
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     defaults:
@@ -86,13 +87,13 @@ jobs:
           from pathlib import Path
           import tempfile
           if not os.environ['BOOT_URL'].strip() or not os.environ['SOURCE_URLS'].strip():
-              raise SystemExit('请填写原 boot 和源码包下载链接')
+              raise SystemExit('Provide stock boot and source archive download URLs')
           if os.environ['UNSIGNED'] != 'true':
               with tempfile.TemporaryDirectory() as folder:
                   decode_signing_key(os.environ['AVB_PRIVATE_KEY_B64'], Path(folder) / 'key.pem')
           PY
 
-      - name: Download original boot and recover config / public module keys
+      - name: Download stock boot and recover config and public module keys
         env:
           BOOT_URL: ${{ inputs.boot_url }}
         run: |
@@ -107,7 +108,7 @@ jobs:
             --manifest "$WORK/source-manifest.json" \
             --downloads "$WORK/downloads"
 
-      - name: Resolve BakaSU commit and prepare kernel / toolchain
+      - name: Resolve BakaSU commit and prepare kernel and toolchain
         id: prepare
         env:
           BAKASU_REPOSITORY: ${{ inputs.bakasu_repository }}
@@ -119,7 +120,7 @@ jobs:
       - name: Compile BakaSU Image and modules
         run: python3 scripts/gw8/compile_kernel.py --work "$WORK" --jobs "$(nproc)"
 
-      - name: Package, sign and verify boot
+      - name: Package boot, sign when enabled and verify
         env:
           UNSIGNED: ${{ inputs.unsigned }}
           AVB_PRIVATE_KEY_B64: ${{ secrets.AVB_PRIVATE_KEY_B64 }}
@@ -144,7 +145,7 @@ jobs:
         if: ${{ always() && !cancelled() }}
         run: echo "filename=AP_$(date -u +%Y%m%d_%H%M%S).tar.md5" >> "$GITHUB_OUTPUT"
 
-      - name: Collect boot results / hashes
+      - name: Collect boot results and hashes
         id: results
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/collect_results.py --work "$WORK" --output "$DIST" --ap-tar-md5-output "$WORK/${{ steps.ap_name.outputs.filename }}"

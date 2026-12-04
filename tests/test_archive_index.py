@@ -93,7 +93,7 @@ class ArchiveIndexTests(unittest.TestCase):
             def archive_files(self, _item):
                 raise RuntimeError('HTTP 503')
 
-        with self.assertRaisesRegex(RuntimeError, '未生成新索引'):
+        with self.assertRaisesRegex(RuntimeError, 'no new index was written'):
             build_index(FakeClient(), '2026-01-01T00:00:00+00:00', workers=1)
 
 

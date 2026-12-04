@@ -134,17 +134,17 @@ class SourceLinkTests(unittest.TestCase):
         self.assertEqual([p['name'] for p in result['packages']], [BASE, DEVICE])
 
     def test_complete_firmware_token_required(self):
-        with self.assertRaisesRegex(ValueError, '精确匹配'):
+        with self.assertRaisesRegex(ValueError, 'exactly matches'):
             self.select('L315FXXS3BZF', row=None)
 
     def test_unknown_build_does_not_fall_back_to_latest(self):
-        with self.assertRaisesRegex(ValueError, '精确匹配'):
+        with self.assertRaisesRegex(ValueError, 'exactly matches'):
             self.select('L315FXXS3BZZ9')
 
     def test_explicit_item_matches_update_without_samsung(self):
         result = self.select(row=None)
         self.assertEqual(result['packages'][-1]['name'], UPDATE)
-        with self.assertRaisesRegex(ValueError, '精确匹配'):
+        with self.assertRaisesRegex(ValueError, 'exactly matches'):
             self.select('L315FXXU3BZB4', row=None)
 
     def test_combined_model_dts_alias(self):
@@ -193,7 +193,7 @@ class SourceLinkTests(unittest.TestCase):
 
     def test_readme_base_outside_official_row_is_reported_as_a_warning(self):
         result = self.select(row=ROW | {'versions': []})
-        self.assertTrue(any('未全部列在三星搜索结果中' in warning
+        self.assertTrue(any('Not all README base versions appear in Samsung search results' in warning
                             for warning in result['dependency_warnings']))
 
     def test_samsung_search_ignores_mobile_duplicates_and_other_models(self):
@@ -220,7 +220,7 @@ class SourceLinkTests(unittest.TestCase):
             def metadata(self, _):
                 raise RuntimeError('HTTP 503')
         report = {}
-        with self.assertRaisesRegex(ValueError, '未能唯一解析'):
+        with self.assertRaisesRegex(ValueError, 'Could not resolve exactly one'):
             resolve(FakeClient(), 'SM-L315F', 'L315FXXS3BZF4', '14120', report)
         self.assertEqual(report['candidate_errors'][0]['archive_item'], 'samsung-opensource-14120')
 
@@ -264,7 +264,7 @@ class SourceLinkTests(unittest.TestCase):
         self.assertIn('520', report['discovery']['samsung_error'])
         rendered = summary(report | {'model': 'SM-L315F', 'firmware': 'L315FXXS3BZF4',
                                     'result': result, 'status': 'success'})
-        self.assertIn('已自动通过 Archive.org', rendered)
+        self.assertIn('resolved using Archive.org', rendered)
         self.assertIn('```text\n' + result['source_urls'], rendered)
 
     def test_unknown_firmware_does_not_reuse_hint_links(self):
@@ -279,7 +279,7 @@ class SourceLinkTests(unittest.TestCase):
             def archive_files(self, _):
                 return catalog['files']
         report = {}
-        with self.assertRaisesRegex(ValueError, '没有精确匹配'):
+        with self.assertRaisesRegex(ValueError, 'exactly matches'):
             resolve(FakeClient(), 'SM-L315F', 'L315FXXS3BZZ9', '', report)
         self.assertTrue(report['archive_scan']['complete'])
         self.assertEqual(report['archive_scan']['checked_items'], 1)
@@ -314,7 +314,7 @@ class SourceLinkTests(unittest.TestCase):
                     raise RuntimeError('HTTP 503')
                 return catalog['files']
         report = {}
-        with self.assertRaisesRegex(ValueError, '扫描未完成'):
+        with self.assertRaisesRegex(ValueError, 'scan is incomplete'):
             discover_archive_items(FakeClient(), 'L315FXXS3BZF4', report, set())
         self.assertFalse(report['archive_scan']['complete'])
         self.assertEqual(report['archive_scan']['error_count'], 1)
@@ -328,7 +328,7 @@ class SourceLinkTests(unittest.TestCase):
                 raise AssertionError('budget exhausted before any request')
         report = {}
         with patch('find_source_links.ARCHIVE_SCAN_SECONDS', 0):
-            with self.assertRaisesRegex(ValueError, '扫描未完成'):
+            with self.assertRaisesRegex(ValueError, 'scan is incomplete'):
                 discover_archive_items(FakeClient(), 'L315FXXS3BZF4', report, set())
         self.assertEqual(report['archive_scan']['checked_items'], 0)
 
@@ -337,7 +337,7 @@ class SourceLinkTests(unittest.TestCase):
             def read(self, _):
                 return json.dumps({'response': {'numFound': 2,
                                    'docs': [{'identifier': 'samsung-opensource-14120'}]}}).encode()
-        with self.assertRaisesRegex(ValueError, '条目列表不完整'):
+        with self.assertRaisesRegex(ValueError, 'item list is incomplete'):
             FakeClient().archive_items()
 
     def test_collection_listing_is_paginated(self):
@@ -367,7 +367,7 @@ class SourceLinkTests(unittest.TestCase):
         entry = {'name': DEVICE, 'size': str(len(data)), 'sha1': hashlib.sha1(data).hexdigest()}
         result = read_dependencies(FakeClient(), 'samsung-opensource-14120', entry)
         self.assertEqual(result['base_versions'], ['L305USQU3BZB4'])
-        with self.assertRaisesRegex(ValueError, '校验值'):
+        with self.assertRaisesRegex(ValueError, 'checksum'):
             read_dependencies(FakeClient(), 'samsung-opensource-14120', entry | {'sha1': '0' * 40})
 
     def test_inputs_and_item_override(self):
@@ -386,7 +386,7 @@ class SourceLinkTests(unittest.TestCase):
                             'result': result, 'discovery': {'rows': [ROW]}})
         self.assertIn('```text\n' + result['source_urls'] + '\n```', rendered)
         self.assertIn('L305USQU3BZB4', rendered)
-        self.assertIn('完整基础包', rendered)
+        self.assertIn('Full base source', rendered)
 
     def test_failure_writes_summary_and_removes_stale_urls(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -399,7 +399,7 @@ class SourceLinkTests(unittest.TestCase):
                 self.assertEqual(main(), 1)
             self.assertFalse((out / 'source-urls.txt').exists())
             self.assertEqual(json.loads((out / 'source-links.json').read_text(encoding='utf-8'))['status'], 'failed')
-            self.assertIn('解析失败', step_summary.read_text(encoding='utf-8'))
+            self.assertIn('Lookup failed', step_summary.read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

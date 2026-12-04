@@ -257,7 +257,7 @@ class DependencyTests(unittest.TestCase):
         result, _ = self.query(client)
         self.assertFalse(result['complete'])
         self.assertEqual(result['source_urls'], '')
-        self.assertTrue(any('大小' in e['detail'] for e in result['resolution_errors']))
+        self.assertTrue(any('size' in e['detail'] for e in result['resolution_errors']))
 
     def test_large_overlay_without_readme_cannot_be_complete(self):
         client = self.synthetic()
@@ -406,8 +406,8 @@ class DependencyTests(unittest.TestCase):
                 if complete:
                     self.assertEqual((out / 'source-urls.txt').read_text(encoding='utf-8').strip(), outputs['source_urls'])
                 else:
-                    self.assertIn('依赖解析未完成', rendered)
-                    self.assertNotIn('可直接复制的 source_urls', rendered)
+                    self.assertIn('Dependency resolution incomplete', rendered)
+                    self.assertNotIn('Build input: `source_urls`', rendered)
 
 
 if __name__ == '__main__':

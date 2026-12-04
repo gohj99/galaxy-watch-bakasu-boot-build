@@ -67,10 +67,10 @@ def file_identity(name: str) -> tuple[list[str], list[str]]:
 
 def validate_index(data: object) -> dict:
     if not isinstance(data, dict) or data.get('schema_version') != INDEX_SCHEMA_VERSION:
-        raise ValueError('Archive.org 本地索引版本无效。')
+        raise ValueError('Invalid local Archive.org index schema version.')
     items = data.get('items')
     if not isinstance(items, list) or data.get('item_count') != len(items):
-        raise ValueError('Archive.org 本地索引条目数量无效。')
+        raise ValueError('Invalid local Archive.org index item count.')
     seen = set()
     for item in items:
         if (not isinstance(item, dict) or not isinstance(item.get('archive_item'), str)
@@ -78,16 +78,16 @@ def validate_index(data: object) -> dict:
                 or item['archive_item'] in seen or not isinstance(item.get('files'), list)
                 or not isinstance(item.get('models'), list)
                 or not isinstance(item.get('firmware_versions'), list)):
-            raise ValueError('Archive.org 本地索引条目格式无效。')
+            raise ValueError('Invalid local Archive.org index item.')
         seen.add(item['archive_item'])
         if any(not isinstance(value, str) for value in item['models'] + item['firmware_versions']):
-            raise ValueError('Archive.org 本地索引型号或固件版本格式无效。')
+            raise ValueError('Invalid model or firmware version in the local Archive.org index.')
         for entry in item['files']:
             if (not isinstance(entry, dict) or not isinstance(entry.get('name'), str)
                     or not entry['name'].lower().endswith('.zip')):
-                raise ValueError('Archive.org 本地索引文件格式无效。')
+                raise ValueError('Invalid file entry in the local Archive.org index.')
     if not isinstance(data.get('generated_at'), str):
-        raise ValueError('Archive.org 本地索引缺少生成时间。')
+        raise ValueError('The local Archive.org index is missing its generation timestamp.')
     return data
 
 
@@ -95,7 +95,7 @@ def read_index(path: Path = INDEX_PATH) -> dict:
     try:
         return enrich_index_models(validate_index(json.loads(path.read_text(encoding='utf-8'))))
     except json.JSONDecodeError as error:
-        raise ValueError('Archive.org 本地索引 JSON 无法解析。') from error
+        raise ValueError('Cannot parse the local Archive.org index JSON.') from error
 
 
 def build_index(client, generated_at: str, workers: int = 16) -> dict:
@@ -135,12 +135,12 @@ def build_index(client, generated_at: str, workers: int = 16) -> dict:
                     records[item_id] = record
                 else:
                     errors.append({'archive_item': item_id, 'error': str(error)})
-            print(f'Archive.org 已索引 {min(offset + len(batch), len(item_ids))}/{len(item_ids)} 个条目。',
+            print(f'Indexed {min(offset + len(batch), len(item_ids))}/{len(item_ids)} Archive.org items.',
                   flush=True)
     if errors:
         example = errors[0]
-        raise RuntimeError(f"{len(errors)} 个 Archive.org 条目无法读取；未生成新索引。"
-                           f" 首个错误 {example['archive_item']}: {example['error']}")
+        raise RuntimeError(f"Could not read {len(errors)} Archive.org item(s); no new index was written."
+                           f" First error for {example['archive_item']}: {example['error']}")
     items = [{'archive_item': item_id, **records[item_id]} for item_id in item_ids]
     result = {'schema_version': INDEX_SCHEMA_VERSION, 'generated_at': generated_at,
               'item_count': len(items), 'items': items}

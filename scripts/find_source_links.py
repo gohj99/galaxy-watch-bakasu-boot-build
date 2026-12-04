@@ -46,9 +46,9 @@ def firmware_in_name(firmware: str, name: str) -> bool:
 def validate_inputs(model: str, firmware: str) -> tuple[str, str]:
     model, firmware = model.strip().upper(), firmware.strip().upper()
     if not MODEL_RE.fullmatch(model):
-        raise ValueError('型号格式无效，请填写例如 SM-L315F。')
+        raise ValueError('Invalid model format; expected a value such as SM-L315F.')
     if not re.fullmatch(r'[A-Z0-9]{8,40}', firmware) or not firmware.startswith(model[3:]):
-        raise ValueError('固件版本必须是该型号的完整构建号，例如 L315FXXS3BZF4。')
+        raise ValueError('Firmware must be the full build identifier for this model, such as L315FXXS3BZF4.')
     return model, firmware
 
 
@@ -59,12 +59,12 @@ def normalize_item(value: str) -> str:
         parts = parsed.path.strip('/').split('/')
         if (parsed.netloc != 'archive.org' or len(parts) < 2
                 or parts[0] not in ('details', 'download', 'metadata')):
-            raise ValueError('archive_item 必须是 Archive.org 的三星开源归档编号或详情链接。')
+            raise ValueError('archive_item must be a Samsung Open Source Archive.org item ID or details URL.')
         value = parts[1]
     if value.isdigit():
         value = 'samsung-opensource-' + value
     if not re.fullmatch(r'samsung-opensource-\d+', value):
-        raise ValueError('archive_item 格式无效，例如 samsung-opensource-14120 或 14120。')
+        raise ValueError('Invalid archive_item; expected samsung-opensource-14120 or 14120.')
     return value
 
 
@@ -122,21 +122,21 @@ class Client:
                 with urllib.request.urlopen(request, timeout=45) as response:
                     data = response.read(limit + 1)
                 if len(data) > limit:
-                    raise ValueError(f'响应超过 {limit} 字节，停止解析：{url}')
+                    raise ValueError(f'Response exceeds {limit} bytes; parsing stopped: {url}')
                 return data
             except (OSError, urllib.error.URLError) as error:
                 if (isinstance(error, urllib.error.HTTPError)
                         and error.code != 429 and not 500 <= error.code <= 599):
-                    raise RuntimeError(f'请求失败 HTTP {error.code}：{url}') from error
+                    raise RuntimeError(f'HTTP {error.code} while requesting {url}') from error
                 if attempt == 2:
-                    raise RuntimeError(f'请求三次失败：{url} ({error})') from error
+                    raise RuntimeError(f'Request failed after three attempts: {url} ({error})') from error
                 time.sleep(2 * (attempt + 1))
         raise AssertionError('unreachable')
 
     def metadata(self, item: str) -> dict:
         data = json.loads(self.read(f'{ARCHIVE}/metadata/{item}'))
         if data.get('metadata', {}).get('identifier') != item or not data.get('files'):
-            raise ValueError(f'Archive.org 未收录该归档或没有文件：{item}')
+            raise ValueError(f'Archive.org item is missing or contains no files: {item}')
         return data
 
     def archive_items(self) -> list[str]:
@@ -152,31 +152,31 @@ class Client:
             docs = response.get('docs', [])
             found = response.get('numFound')
             if not isinstance(found, int) or not isinstance(docs, list):
-                raise ValueError('Archive.org 条目列表响应无效。')
+                raise ValueError('Invalid Archive.org item list response.')
             if total is None:
                 total = found
             elif found != total:
-                raise ValueError('Archive.org 条目列表在分页期间发生变化，无法确认完整固件版本。')
+                raise ValueError('The Archive.org item list changed during pagination; firmware coverage is unverified.')
             expected = min(page_size, total - fetched)
             if len(docs) != expected:
-                raise ValueError('Archive.org 条目列表不完整，无法确认完整固件版本。')
+                raise ValueError('The Archive.org item list is incomplete; firmware coverage is unverified.')
             fetched += len(docs)
             for doc in docs:
                 identifier = doc.get('identifier') if isinstance(doc, dict) else None
                 if identifier == 'samsung-opensource-':
                     continue
                 if not isinstance(identifier, str) or not re.fullmatch(r'samsung-opensource-\d+', identifier):
-                    raise ValueError('Archive.org 返回了无效的三星源码归档编号。')
+                    raise ValueError('Archive.org returned an invalid Samsung source archive ID.')
                 identifiers.append(identifier)
             page += 1
         if len(set(identifiers)) != len(identifiers):
-            raise ValueError('Archive.org 条目列表含重复归档编号。')
+            raise ValueError('The Archive.org item list contains duplicate archive IDs.')
         return sorted(identifiers, key=lambda item: int(item.rsplit('-', 1)[-1]), reverse=True)
 
     def archive_files(self, item: str) -> list[dict]:
         data = json.loads(self.read(f'{ARCHIVE}/metadata/{item}/files'))
         if not isinstance(data.get('result'), list):
-            raise ValueError('Archive.org 未返回文件清单：' + item)
+            raise ValueError('Archive.org returned no file list for ' + item)
         return data['result']
 
 
@@ -188,7 +188,7 @@ def discover_rows(client: Client, model: str, firmware: str) -> tuple[list[dict]
         try:
             body = client.read(url).decode('utf-8', 'replace')
             if 'cf-chl-' in body or 'Just a moment' in body:
-                raise ValueError('三星搜索页返回 Cloudflare 验证页面。')
+                raise ValueError('Samsung search returned a Cloudflare verification page.')
             parser = SamsungSearchParser()
             parser.feed(body)
             matches = [row | {'search_url': url} for row in parser.rows
@@ -198,7 +198,7 @@ def discover_rows(client: Client, model: str, firmware: str) -> tuple[list[dict]
                 return list({row['upload_id']: row for row in matches}.values()), errors
         except (ValueError, RuntimeError) as error:
             errors.append(str(error))
-    detail = '；'.join(errors) if errors else '三星搜索表中没有型号与完整固件版本同时匹配的记录。'
+    detail = '; '.join(errors) if errors else 'No Samsung search record matches both the model and full firmware version.'
     raise ValueError(detail)
 
 
@@ -246,7 +246,7 @@ def discover_archive_items(client: Client, firmware: str, report: dict,
         except (ValueError, RuntimeError, OSError) as error:
             return item, False, str(error)
 
-    print(f'三星索引不可用，正在检查 Archive.org 的 {len(items)} 个条目文件清单。', flush=True)
+    print(f'Samsung search is unavailable; checking file lists for {len(items)} Archive.org items.', flush=True)
     with ThreadPoolExecutor(max_workers=ARCHIVE_SCAN_WORKERS) as executor:
         for start in range(0, len(items), ARCHIVE_SCAN_WORKERS):
             if time.monotonic() - started >= ARCHIVE_SCAN_SECONDS:
@@ -261,14 +261,14 @@ def discover_archive_items(client: Client, firmware: str, report: dict,
                     if len(scan['errors']) < 20:
                         scan['errors'].append({'archive_item': item, 'error': error})
             if start % (ARCHIVE_SCAN_WORKERS * 16) == 0:
-                print(f"Archive.org 已检查 {scan['checked_items']}/{len(items)} 个条目。", flush=True)
+                print(f"Checked {scan['checked_items']}/{len(items)} Archive.org items.", flush=True)
     scan['complete'] = scan['checked_items'] == len(items) and scan['error_count'] == 0
     if not scan['complete']:
-        raise ValueError('Archive.org 文件索引扫描未完成或有请求失败，无法确定所有候选。'
-                         '可填写已知的 archive_item 直接查询。')
+        raise ValueError('Archive.org file index scan is incomplete or has request failures; candidates are unknown. '
+                         'Provide a known archive_item to query it directly.')
     if not scan['matches']:
-        raise ValueError('Archive.org 文件清单中没有精确匹配该完整固件版本的源码包。'
-                         '归档可能尚未收录该版本。')
+        raise ValueError('No source package exactly matches this full firmware version in the Archive.org file lists. '
+                         'The archive may not contain this version yet.')
     return scan['matches']
 
 
@@ -317,14 +317,14 @@ def read_dependencies(client: Client, item: str, entry: dict) -> dict:
     size = int(entry.get('size', 0))
     if size > MAX_OVERLAY_SIZE:
         return {'readmes': [], 'base_versions': [], 'provided_versions': [], 'readme_checked': False,
-                'note': '文件超过 16 MiB，仅核对索引与文件名，未读取 README。'}
+                'note': 'File exceeds 16 MiB; only index metadata and the filename were checked, not the README.'}
     data = client.read(file_url(item, entry['name']), MAX_OVERLAY_SIZE)
     if size and len(data) != size:
-        raise ValueError('下载大小与 Archive 元数据不符：' + entry['name'])
+        raise ValueError('Downloaded size does not match Archive.org metadata: ' + entry['name'])
     verified = {}
     for algorithm in ('sha256', 'sha1', 'md5'):
         if entry.get(algorithm) and hashlib.new(algorithm, data).hexdigest() != entry[algorithm].lower():
-            raise ValueError('下载校验值与 Archive 元数据不符：' + entry['name'])
+            raise ValueError('Downloaded checksum does not match Archive.org metadata: ' + entry['name'])
         if entry.get(algorithm):
             verified[algorithm] = entry[algorithm].lower()
     readmes, versions, provided = [], set(), set()
@@ -338,7 +338,7 @@ def read_dependencies(client: Client, item: str, entry: dict) -> dict:
                     or not re.search(r'(?:readme[^/]*\.txt|[^/]+_kernel\.txt)$', name, re.I)):
                 continue
             if len(readmes) >= 16:
-                raise ValueError('README 数量异常：' + entry['name'])
+                raise ValueError('Unexpected number of README files: ' + entry['name'])
             text = archive.read(member).decode('utf-8-sig', 'replace')
             refs = re.findall(r'download\s+and\s+unzip\s+the\s+kernel\s+source\s+of\s+([A-Z0-9]{8,40})', text, re.I)
             supplies = re.findall(r'unzip\s+and\s+update\s+the\s+kernel\s+source\s+of\s+([A-Z0-9]{8,40})', text, re.I)
@@ -366,7 +366,7 @@ def select_packages(model: str, firmware: str, metadata: dict, row: dict | None,
     files = original_zip_files(metadata)
     names = [f['name'] for f in files]
     if len(set(names)) != len(names):
-        raise ValueError('归档含重复文件名，无法确定下载对象。')
+        raise ValueError('Archive contains duplicate filenames; the download target is ambiguous.')
     exact = [f for f in files if firmware_in_name(firmware, f['name'])]
     if not exact:
         # Known archive / official-row lookup can also be proved by Samsung's
@@ -374,7 +374,7 @@ def select_packages(model: str, firmware: str, metadata: dict, row: dict | None,
         exact = [f for f in files if not is_base(f) and int(f.get('size', 0)) <= MAX_OVERLAY_SIZE
                  and firmware in read_overlay(f).get('provided_versions', [])]
     if not exact and (row is None or firmware not in row['versions']):
-        raise ValueError('归档文件名及三星版本列表均没有精确匹配完整固件版本。')
+        raise ValueError('No archive filename or Samsung firmware list exactly matches the full firmware version.')
     bases = [f for f in files if is_base(f)]
     devices = [f for f in files if is_model_overlay(f, model)]
     for f in devices[:]:
@@ -395,11 +395,11 @@ def select_packages(model: str, firmware: str, metadata: dict, row: dict | None,
     dependencies = sorted({version for e in evidence.values() for version in e['base_versions']})
     dependency_warnings = []
     if len(dependencies) > 1:
-        dependency_warnings.append('归档内源码包声明了多个基础版本：' + ', '.join(dependencies))
+        dependency_warnings.append('Source packages in this archive declare multiple base versions: ' + ', '.join(dependencies))
     if row:
         unlisted = [version for version in dependencies if version not in row['versions']]
         if unlisted:
-            dependency_warnings.append('README 基础版本未全部列在三星搜索结果中：' + ', '.join(unlisted))
+            dependency_warnings.append('Not all README base versions appear in Samsung search results: ' + ', '.join(unlisted))
 
     # Narrow multiple base candidates when README dependencies or an exact
     # model-specific base identify them. If the archive still has several,
@@ -417,29 +417,29 @@ def select_packages(model: str, firmware: str, metadata: dict, row: dict | None,
 
     selected = [(f, 'base') for f in bases] + overlays
     if not selected:
-        raise ValueError('該歸檔沒有可輸出的基礎包、型號包或匹配固件更新包。')
+        raise ValueError('The archive contains no exportable base, model overlay, or matching firmware update package.')
     item = metadata['metadata']['identifier']
     packages = []
     for f, role in selected:
         packages.append(package_record(item, f, role, evidence.get(f['name'])))
     present_roles = {role for _, role in selected}
     missing_roles = [role for role in ('base', 'device', 'update') if role not in present_roles]
-    role_names = {'base': '完整基础包', 'device': '型号适配包', 'update': '匹配固件更新包'}
-    notes = ['候选包还须通过 README 跨归档依赖解析；仅列出链接不代表输入完整。',
-             '完整源码内容、包间兼容性、可编译性与实机兼容性尚未由本次查找验证。']
+    role_names = {'base': 'full base source', 'device': 'model overlay', 'update': 'matching firmware update'}
+    notes = ['Candidates still require cross-archive dependency resolution from their READMEs; listing URLs does not prove completeness.',
+             'This lookup does not verify source contents, package compatibility, buildability, or device compatibility.']
     if missing_roles:
-        notes.append('该归档未提供：' + '、'.join(role_names[role] for role in missing_roles) + '。')
+        notes.append('This archive does not provide: ' + ', '.join(role_names[role] for role in missing_roles) + '.')
     if not updates:
-        notes.append('归档中没有文件名精确包含该固件版本的更新包；仅列出可识别的其他包。')
+        notes.append('No update package filename exactly contains this firmware version; only other recognized packages are listed.')
     if len(bases) > 1:
-        notes.append('归档含多个基础包，均已列出，请按源码说明核对。')
+        notes.append('The archive contains multiple base packages; all are listed for review against the source instructions.')
     if len(devices) > 1:
-        notes.append('归档含多个目标型号适配包，均已列出，请核对地区与版本。')
+        notes.append('The archive contains multiple model overlays; review their region and firmware versions.')
     notes.extend(dependency_warnings)
     if not row:
-        notes.append('未使用三星实时版本表；完整固件匹配依据为包名或 README 明示的共享源码版本。')
+        notes.append('Samsung live firmware data was unavailable; the full version match is based on the filename or an explicit README kernel-equivalence statement.')
     if not dependencies:
-        notes.append('未识别到 README 基础版本依赖；包顺序依据文件名分类，请核对源包说明。')
+        notes.append('No README base-source dependency was identified; packages are ordered by filename classification. Review the source instructions.')
     return {'archive_item': item, 'archive_url': f'{ARCHIVE}/details/{item}',
             'metadata_url': f'{ARCHIVE}/metadata/{item}', 'base_versions': dependencies,
             'packages': packages, 'source_urls': ';'.join(p['url'] for p in packages),
@@ -490,8 +490,8 @@ def _discover_target(client: Client, model: str, firmware: str, item: str, repor
                                            'index_generated_at': index['generated_at'],
                                            'index_item_count': index['item_count']}
                     return cached_candidates[0]
-                cache_error = ('本地索引候选无法唯一解析。' if not cached_errors else
-                               '本地索引候选校验失败：' + '; '.join(e['error'] for e in cached_errors))
+                cache_error = ('Local index candidates did not resolve uniquely.' if not cached_errors else
+                               'Local index candidate validation failed: ' + '; '.join(e['error'] for e in cached_errors))
                 report['index_candidates'] = cached_candidates
                 report['index_candidate_errors'] = cached_errors
                 for item_id in cached_items:
@@ -501,11 +501,11 @@ def _discover_target(client: Client, model: str, firmware: str, item: str, repor
                     if key[0] in cached_items:
                         del overlay_cache[key]
             else:
-                cache_error = '本地索引没有匹配的完整固件版本。'
+                cache_error = 'The local index has no matching full firmware version.'
         except (ValueError, OSError, json.JSONDecodeError) as error:
             cache_error = str(error)
 
-        print('本地 Archive.org 索引没有可用匹配，改用在线查询。', flush=True)
+        print('No usable match in the local Archive.org index; trying online lookup.', flush=True)
         try:
             rows, errors = discover_rows(client, model, firmware)
             items = ['samsung-opensource-' + row['upload_id'] for row in rows]
@@ -515,7 +515,7 @@ def _discover_target(client: Client, model: str, firmware: str, item: str, repor
             report['discovery'] = {'method': 'archive_fallback', 'samsung_error': str(error),
                                    'cache_error': cache_error,
                                    'hint_items': archive_hint_items(model), 'hint_errors': []}
-            print('三星型号／版本查询失败，改用 Archive.org 自动查找。', flush=True)
+            print('Samsung model/firmware lookup failed; searching Archive.org automatically.', flush=True)
             checked, items = set(), []
             for item_id in report['discovery']['hint_items']:
                 try:
@@ -543,7 +543,7 @@ def _discover_target(client: Client, model: str, firmware: str, item: str, repor
     # Do not hide an unreadable candidate that could contain another match.
     if len(candidates) != 1 or errors:
         report['candidates'] = candidates
-        raise ValueError('未能唯一解析全部候选归档。请查看候选与错误，必要时指定 archive_item。')
+        raise ValueError('Could not resolve exactly one candidate archive. Review the candidates and errors, or specify archive_item.')
     return candidates[0]
 
 
@@ -571,7 +571,7 @@ class DependencyResolver:
             self.index = context.get('index') or read_index(INDEX_PATH)
         except (ValueError, OSError) as error:
             self.index = {'items': []}
-            self.warnings.append('依赖索引不可用，使用在线回退：' + str(error))
+            self.warnings.append('Dependency index unavailable; using online fallback: ' + str(error))
         self.indexed = {entry['archive_item']: entry for entry in self.index['items']}
         self.known_models = {model} | {m for e in self.index['items'] for m in e['models']}
         for catalog in self.catalogs.values():
@@ -586,7 +586,7 @@ class DependencyResolver:
     def version_model(self, version):
         models = models_from_firmware([version], self.known_models)
         if len(models) != 1:
-            raise ValueError('无法从完整依赖版本确定唯一型号：' + version)
+            raise ValueError('Cannot determine one model from full dependency version: ' + version)
         return next(iter(models))
 
     def inspect(self, item, entry):
@@ -608,11 +608,11 @@ class DependencyResolver:
                 self.catalogs[item] = {'metadata': {'identifier': item},
                                        'files': self.indexed[item]['files']}
                 self.metadata_sources[item] = 'repository_index_fallback'
-                self.warnings.append(f'{item} 在线 metadata 失败，回退仓库索引：{error}')
+                self.warnings.append(f'{item} live metadata failed; using repository index fallback: {error}')
         catalog = self.catalogs[item]
         names = [entry['name'] for entry in original_zip_files(catalog)]
         if len(names) != len(set(names)):
-            raise ValueError('归档含重复文件名：' + item)
+            raise ValueError('Archive contains duplicate filenames: ' + item)
         return catalog
 
     def record(self, item, entry, role, evidence=None):
@@ -627,7 +627,7 @@ class DependencyResolver:
         try:
             catalog = self.client.metadata(item)
         except (ValueError, RuntimeError, OSError) as error:
-            self.warnings.append(f'{item} 依赖缺项后刷新 metadata 失败，保留索引回退：{error}')
+            self.warnings.append(f'{item} metadata refresh after a missing dependency failed; keeping index fallback: {error}')
             return False
         entries = {entry['name']: entry for entry in original_zip_files(catalog)}
         for package in self.seed['packages']:
@@ -636,7 +636,7 @@ class DependencyResolver:
             entry = entries.get(package['name'])
             if (entry is None or int(entry.get('size', 0)) != package['bytes'] or any(
                     package.get(key) and entry.get(key) != package[key] for key in ('sha256', 'sha1', 'md5'))):
-                self.error('metadata_changed', self.firmware, '在线文件信息与已读取的索引候选不一致，请刷新索引后重试。',
+                self.error('metadata_changed', self.firmware, 'Live file metadata differs from the indexed candidate; refresh the index and retry.',
                            url=package['url'])
         self.catalogs[item] = catalog
         self.metadata_sources[item] = 'live_metadata'
@@ -702,7 +702,7 @@ class DependencyResolver:
         for package in sorted(packages, key=lambda p: p['url']):
             groups.setdefault(self.identity(package), []).append(package)
         if len(groups) > 1:
-            self.error('ambiguous_dependency', version, '存在多个不同内容的依赖候选，未自动合并。',
+            self.error('ambiguous_dependency', version, 'Multiple dependency candidates have different contents; they were not merged automatically.',
                        candidates=[{'url': p['url'], 'bytes': p['bytes'], 'sha1': p['sha1']}
                                    for p in packages])
             return None
@@ -733,12 +733,12 @@ class DependencyResolver:
 
     def solve(self, version, preferred, witness):
         if version in self.active:
-            self.error('cycle', version, 'README 依赖形成循环。', path=self.active + [version])
+            self.error('cycle', version, 'README dependencies contain a cycle.', path=self.active + [version])
             return []
         if version in self.memo:
             return self.memo[version]
         if len(self.active) >= 32:
-            self.error('dependency_depth', version, '依赖链超过 32 层，停止解析。')
+            self.error('dependency_depth', version, 'Dependency chain exceeds 32 levels; resolution stopped.')
             return []
         self.active.append(version)
         try:
@@ -786,7 +786,7 @@ class DependencyResolver:
             chosen = self.unique(choices, version)
             if chosen is None:
                 if not choices:
-                    self.error('missing_dependency', version, '未找到由 README 或三星版本表证明的完整依赖。',
+                    self.error('missing_dependency', version, 'No full dependency was confirmed by a README or Samsung firmware table.',
                                model=model, checked_items=sorted(checked))
                 self.memo[version] = []
                 return []
@@ -800,10 +800,10 @@ class DependencyResolver:
         stack = []
         refs = (package.get('dependency_evidence') or {}).get('base_versions', [])
         if len(refs) > 1:
-            self.error('ambiguous_readme_dependency', version, '一个增量包声明多个基础版本，无法确定唯一适用链。',
+            self.error('ambiguous_readme_dependency', version, 'An overlay declares multiple base versions; its dependency chain is ambiguous.',
                        url=package['url'], required_versions=refs)
         if package['role'] != 'base' and not refs:
-            self.error('missing_readme_dependency', version, '增量包未提供可验证的 kernel README 基础版本。',
+            self.error('missing_readme_dependency', version, 'The overlay does not provide a verifiable base version in its kernel README.',
                        url=package['url'])
         for required in refs:
             providers = self.solve(required, package['archive_item'], package)
@@ -923,16 +923,16 @@ class DependencyResolver:
             if not covered:
                 missing_roles.append('update')
                 self.error('missing_firmware_provider', self.firmware,
-                           '三星条目虽然列出目标固件，但基础／型号包没有证明覆盖该版本，缺少对应固件更新。')
+                           'Samsung lists the target firmware, but the base/model package does not prove it includes that version; a matching firmware update is missing.')
         if needs_device and 'device' not in present:
             missing_roles.append('device')
-            self.error('missing_model_overlay', self.firmware, '缺少与已解析基础版本匹配的目标型号 diff/DTS 包。', model=self.model)
+            self.error('missing_model_overlay', self.firmware, 'No target model diff/DTS package matching the resolved base version was found.', model=self.model)
         missing_roles = [role for role in ('base', 'device', 'update') if role in missing_roles]
         if not bases:
-            self.error('missing_base', self.firmware, '依赖链没有到达完整基础包。')
+            self.error('missing_base', self.firmware, 'The dependency chain did not resolve to a complete base package.')
         for package in stack:
             if package['bytes'] <= 0:
-                self.error('missing_metadata', self.firmware, '所选文件缺少有效大小。', url=package['url'])
+                self.error('missing_metadata', self.firmware, 'The selected file has no valid size metadata.', url=package['url'])
             package.setdefault('metadata_source', self.metadata_sources.get(package['archive_item'], 'live_metadata'))
         complete = not self.errors
         return {**self.seed, 'packages': stack, 'source_urls': ';'.join(p['url'] for p in stack) if complete else '',
@@ -941,10 +941,10 @@ class DependencyResolver:
                 'base_versions': sorted({edge['required_version'] for edge in self.edges}),
                 'dependencies': self.edges, 'dependency_discovery': self.discovery,
                 'resolution_errors': self.errors, 'dependency_warnings': self.warnings,
-                'notes': ['已按 README 依赖顺序解析源码输入。' if complete else
-                          '依赖解析不完整；以下仅为已识别的部分包，未生成可直接用于构建的 source_urls。',
-                          '完整基础包未下载；输入依赖闭合不等于内核已通过编译、驱动 ABI 或实机验证。',
-                          'Archive.org 校验值用于核对镜像文件完整性，不代替三星签名认证。', *self.warnings]}
+                'notes': ['Source inputs are ordered by README dependencies.' if complete else
+                          'Dependency resolution is incomplete. Only recognized packages are listed; source_urls is not build-ready.',
+                          'The full base source was not downloaded. A closed dependency chain does not prove kernel build, driver ABI, or device compatibility.',
+                          'Archive.org checksums verify mirrored file contents; they are not Samsung signature verification.', *self.warnings]}
 
 
 def resolve(client: Client, model: str, firmware: str, item: str, report: dict) -> dict:
@@ -958,70 +958,70 @@ def markdown(value) -> str:
 
 
 def summary(report: dict) -> str:
-    lines = ['# 三星开源源码链接分析', '',
-             f"型号：**{markdown(report['model'])}**　固件版本：**{markdown(report['firmware'])}**", '']
+    lines = ['# Samsung Open Source Link Report', '',
+             f"Model: **{markdown(report['model'])}** | Firmware: **{markdown(report['firmware'])}**", '']
     if report['status'] == 'failed':
-        lines += ['**解析失败**：' + markdown(report['error']), '',
-                  '未生成可直接用于编译的 source_urls。']
+        lines += ['**Lookup failed:** ' + markdown(report['error']), '',
+                  'No build-ready `source_urls` were generated.']
         for candidate in report.get('candidates', []):
-            lines += ['', f"候选归档：[{candidate['archive_item']}]({candidate['archive_url']})"]
+            lines += ['', f"Candidate archive: [{candidate['archive_item']}]({candidate['archive_url']})"]
         for error in report.get('candidate_errors', []):
-            lines += ['', f"- {markdown(error['archive_item'])}：{markdown(error['error'])}"]
+            lines += ['', f"- {markdown(error['archive_item'])}: {markdown(error['error'])}"]
         if report.get('archive_scan'):
             scan = report['archive_scan']
-            lines += ['', f"Archive.org 扫描进度：{scan['checked_items']}/{scan['total_items']}，"
-                      f"请求失败 {scan['error_count']} 个。"]
+            lines += ['', f"Archive.org scan: {scan['checked_items']}/{scan['total_items']} items checked; "
+                      f"{scan['error_count']} request error(s)."]
     else:
         result = report['result']
         complete = result.get('complete', True)
-        lines += [f"目标归档：[{result['archive_item']}]({result['archive_url']})", '',
-                  '**依赖解析完整**（尚未验证编译）。' if complete else '**依赖解析未完成，不能作为完整构建输入。**', '',
-                  '源码包顺序：', '',
-                  '| 顺序 | 用途 | 来源归档 / 下载直链 | 大小 | 可用校验值 |', '| --- | --- | --- | --- | --- |']
-        roles = {'base': '完整基础包', 'device': '型号适配包', 'update': '固件版本更新包'}
+        lines += [f"Target archive: [{result['archive_item']}]({result['archive_url']})", '',
+                  '**Dependency resolution complete** (build not verified).' if complete else '**Dependency resolution incomplete; these inputs are not ready for a full build.**', '',
+                  'Source package order:', '',
+                  '| Order | Role | Archive / direct download | Size | Available checksums |', '| --- | --- | --- | --- | --- |']
+        roles = {'base': 'Full base source', 'device': 'Model overlay', 'update': 'Firmware update'}
         for i, package in enumerate(result['packages'], 1):
-            checksums = '<br>'.join(f"{key}: {markdown(package[key])}" for key in ('sha256', 'sha1', 'md5') if package.get(key)) or '未提供'
+            checksums = '<br>'.join(f"{key}: {markdown(package[key])}" for key in ('sha256', 'sha1', 'md5') if package.get(key)) or 'Not provided'
             lines.append(f"| {i} | {roles[package['role']]} | {markdown(package.get('archive_item', result['archive_item']))}<br>[{markdown(package['name'])}]({package['url']}) | {package['bytes']:,} B | {checksums} |")
         if complete:
-            lines += ['', '## 可直接复制的 source_urls', '', '```text', result['source_urls'], '```', '']
+            lines += ['', '## Build input: `source_urls`', '', 'Copy this semicolon-separated value into the build workflow:', '', '```text', result['source_urls'], '```', '']
         else:
-            lines += ['', '未生成 source-urls.txt；Actions 的 source_urls 为空。', '']
+            lines += ['', '`source-urls.txt` was not generated; the Actions `source_urls` output is empty.', '']
         if result.get('missing_roles'):
-            lines += ['缺少的包类型：' + ', '.join(result['missing_roles']) + '。', '']
+            lines += ['Missing package roles: ' + ', '.join(result['missing_roles']) + '.', '']
         for error in result.get('resolution_errors', []):
-            lines += [f"- **{markdown(error['kind'])}** `{markdown(error['version'])}`：{markdown(error['detail'])}"]
+            lines += [f"- **{markdown(error['kind'])}** `{markdown(error['version'])}`: {markdown(error['detail'])}"]
             for candidate in error.get('candidates', []):
                 lines += [f"  - {markdown(candidate['url'])}"]
         if result.get('dependencies'):
-            lines += ['', '## README 依赖依据', '']
+            lines += ['', '## README dependency evidence', '']
             for edge in result['dependencies']:
                 lines += [f"- `{markdown(edge['required_version'])}` ← {markdown(edge['required_by'])}"]
                 for readme in edge['readmes']:
                     if edge['required_version'] in readme['base_versions']:
-                        lines += [f"  - `{markdown(readme['name'])}`：" + markdown('; '.join(readme.get('dependency_lines', [])))]
+                        lines += [f"  - `{markdown(readme['name'])}`: " + markdown('; '.join(readme.get('dependency_lines', [])))]
             for package in result['packages']:
                 evidence = package.get('dependency_evidence') or {}
                 for readme in evidence.get('readmes', []):
                     if readme.get('kernel_equivalence') and report['firmware'] in readme.get('provided_versions', []):
-                        lines += [f"- `{markdown(readme['name'])}` 明确将 `{markdown(report['firmware'])}` 列为共享内核源码版本："
-                                  + markdown(readme['equivalence_statement']) + '；内部载荷名：'
-                                  + markdown(', '.join(evidence.get('kernel_members', []))) + '。']
+                        lines += [f"- `{markdown(readme['name'])}` lists `{markdown(report['firmware'])}` as a shared kernel source version: "
+                                  + markdown(readme['equivalence_statement']) + '; archive members: '
+                                  + markdown(', '.join(evidence.get('kernel_members', [])))]
                 for evidence in package.get('selection_evidence', []):
                     if evidence.get('witness_url'):
-                        lines += [f"- 基础包 `{markdown(package['name'])}` 的版本依据：{markdown(evidence['witness_url'])}，`{markdown(evidence['required_version'])}`。"]
+                        lines += [f"- Base package `{markdown(package['name'])}` is linked to `{markdown(evidence['required_version'])}` by {markdown(evidence['witness_url'])}."]
         if result['base_versions']:
-            lines += ['README 要求的基础源码版本：' + ', '.join(f'`{v}`' for v in result['base_versions']) + '。', '']
+            lines += ['README-required base source versions: ' + ', '.join(f'`{v}`' for v in result['base_versions']) + '.', '']
         discovery = report['discovery']
         if discovery.get('method') == 'local_archive_index':
-            lines += [f"优先使用仓库本地 Archive.org 索引（生成于 {markdown(discovery['index_generated_at'])}）。", '']
+            lines += [f"Discovery used the repository Archive.org index first (generated {markdown(discovery['index_generated_at'])}).", '']
         elif discovery.get('method') == 'archive_fallback':
-            lines += ['三星搜索不可用，已自动通过 Archive.org 文件清单与 README 完成匹配。', '']
+            lines += ['Samsung search was unavailable; the match was resolved using Archive.org file lists and package READMEs.', '']
         for row in discovery.get('rows', []):
-            lines += [f"三星索引：[型号／版本查询]({row['search_url']})，upload ID `{row['upload_id']}`。", '']
+            lines += [f"Samsung index: [model/firmware lookup]({row['search_url']}), upload ID `{row['upload_id']}`.", '']
         lines += ['- ' + markdown(note) for note in result['notes']]
     samsung_error = report.get('discovery', {}).get('samsung_error')
     if samsung_error:
-        lines += ['', '<details><summary>三星搜索失败详情（已尝试 Archive.org 回退）</summary>', '',
+        lines += ['', '<details><summary>Samsung search error details (Archive.org fallback attempted)</summary>', '',
                   '```text', samsung_error.replace('```', ''), '```', '', '</details>']
     return '\n'.join(lines) + '\n'
 
@@ -1061,7 +1061,7 @@ def main() -> int:
         url_file.write_text(result['source_urls'] + '\n', encoding='utf-8')
         print(result['source_urls'])
         return 0
-    print('源码链接解析失败：' + report.get('error', '依赖不完整，详见 source-links.json / summary.md。'), file=sys.stderr)
+    print('Source link lookup failed: ' + report.get('error', 'Dependencies are incomplete; see source-links.json and summary.md.'), file=sys.stderr)
     return 2 if report['status'] == 'incomplete' else 1
 
 

@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: '手表型号 (SM-XXXXX)'
+        description: 'Watch model (SM-XXXXX) / 手表型号（SM-XXXXX）'
         required: true
         type: string
       firmware:
-        description: '固件版本 (如L315FXXS3BZF4，可以在设备的关于-软件信息-固件版本中查看)'
+        description: 'Firmware version (e.g. L315FXXS3BZF4; on the device, see About > Software information > Firmware version) / 固件版本（如 L315FXXS3BZF4，可在设备的关于 > 软件信息 > 固件版本中查看）'
         required: true
         type: string
       archive_item:
-        description: '可选：目标归档编号或详情链接（如 14120）；README 依赖仍会跨归档解析。留空时优先使用 data 索引，再查询三星与 Archive.org'
+        description: 'Optional target archive ID or details URL (e.g. 14120); dependencies listed in source READMEs are still resolved across archives. Leave blank to try the data index first, then Samsung and Archive.org / 可选：目标归档编号或详情链接（如 14120）；源码 README 中列出的依赖仍会跨归档解析。留空时优先使用 data 索引，再查询三星与 Archive.org'
         required: false
         type: string
 
@@ -21,6 +21,7 @@ permissions:
 
 jobs:
   find:
+    name: Find source links
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
