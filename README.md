@@ -55,6 +55,7 @@ Open the workflow matching your watch:
 - **Build Galaxy Watch 6 BakaSU boot**
 - **Build Galaxy Watch 7 BakaSU boot**
 - **Build Galaxy Watch 8 BakaSU boot**
+- More devices will be supported in the future.
 
 Select **Run workflow** and provide:
 

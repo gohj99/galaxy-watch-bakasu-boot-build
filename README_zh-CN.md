@@ -44,6 +44,7 @@ Value: 未加密 RSA-4096 PEM 私钥的 Base64 文本
 - **Build Galaxy Watch 6 BakaSU boot**
 - **Build Galaxy Watch 7 BakaSU boot**
 - **Build Galaxy Watch 8 BakaSU boot**
+- 更多设备会在后续适配
 
 点击 **Run workflow** 并填写：
 
