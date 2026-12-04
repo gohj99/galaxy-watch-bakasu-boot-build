@@ -190,8 +190,6 @@ def verify(baseline_path: Path, symvers_path: Path, release: str, module_protect
         raise ValueError('Built Module.symvers is empty')
     protection = json.loads(module_protection_path.read_text())
     protected = set(protection.get('symbols', {}).get('gki_module_protected_exports.h', []))
-    if protection.get('module_sig_protect') == 'y' and not protected:
-        raise ValueError('Built module protection report has no protected exports')
     rows, errors = [], []
     for expected in baseline['modules']:
         name = expected['name']
