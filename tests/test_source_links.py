@@ -102,7 +102,7 @@ class SourceLinkTests(unittest.TestCase):
         self.assertEqual(result['archive_item'], 'samsung-opensource-14120')
         self.assertEqual(report['discovery']['method'], 'local_archive_index')
 
-    def test_cached_aggregate_firmware_returns_available_update_without_base(self):
+    def test_cached_aggregate_firmware_without_base_is_not_complete(self):
         update = 'SM-R930_Opensource_R940XXS2CZF5_R945XXS2CZF5.zip'
         files = [{'name': update, 'source': 'original', 'size': '495466'}]
         index = {'schema_version': 2, 'generated_at': '2026-01-01T00:00:00+00:00',
@@ -121,6 +121,8 @@ class SourceLinkTests(unittest.TestCase):
             result = resolve(OfflineClient(), 'SM-R940', 'R940XXS2CZF5', '', report)
         self.assertEqual([package['role'] for package in result['packages']], ['update'])
         self.assertEqual(result['missing_roles'], ['base', 'device'])
+        self.assertFalse(result['complete'])
+        self.assertEqual(result['source_urls'], '')
         self.assertEqual(report['discovery']['method'], 'local_archive_index')
 
     def test_previous_build_does_not_select_newer_patch(self):

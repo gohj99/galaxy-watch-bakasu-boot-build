@@ -114,7 +114,8 @@ def build_index(client, generated_at: str, workers: int = 16) -> dict:
                          and str(entry.get('private', '')).lower() not in ('true', '1')]
         indexed_files = [
             {'name': entry['name'], 'size': int(entry.get('size', 0)),
-             'sha1': entry.get('sha1'), 'md5': entry.get('md5'), 'source': 'original'}
+             'sha256': entry.get('sha256'), 'sha1': entry.get('sha1'),
+             'md5': entry.get('md5'), 'source': 'original'}
             for entry in original_zips
         ]
         models, firmware_versions = set(), set()

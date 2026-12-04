@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       archive_item:
-        description: '可选：Archive.org 归档编号或详情链接。留空时优先使用仓库 data 索引，未命中再查询三星与 Archive.org；填写例如 samsung-opensource-14120 可直接定位'
+        description: '可选：目标归档编号或详情链接（如 14120）；README 依赖仍会跨归档解析。留空时优先使用 data 索引，再查询三星与 Archive.org'
         required: false
         type: string
 
@@ -23,11 +23,22 @@ jobs:
   find:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      status: ${{ steps.links.outputs.status }}
+      complete: ${{ steps.links.outputs.complete }}
+      source_urls: ${{ steps.links.outputs.source_urls }}
+      archive_item: ${{ steps.links.outputs.archive_item }}
+      archive_items: ${{ steps.links.outputs.archive_items }}
     steps:
       - name: Checkout scripts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Test source discovery and dependency resolution
+        run: |
+          python3 -m unittest discover -s tests -p 'test_source*.py'
+          python3 -m unittest discover -s tests -p 'test_archive_index.py'
 
       - name: Find source links (repository index first)
         id: links

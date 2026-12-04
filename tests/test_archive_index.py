@@ -38,7 +38,7 @@ class ArchiveIndexTests(unittest.TestCase):
                 if item.endswith('-1'):
                     return [
                         {'name': 'SM-L315U_L3150_Opensource_L315FXXS3BZF4.zip',
-                         'source': 'original', 'size': '42', 'sha1': 'abc'},
+                         'source': 'original', 'size': '42', 'sha1': 'abc', 'sha256': 'def'},
                         {'name': 'private.zip', 'source': 'original', 'private': 'true'},
                         {'name': 'readme.txt', 'source': 'original'},
                         {'name': 'other.zip', 'source': 'derivative'},
@@ -53,6 +53,7 @@ class ArchiveIndexTests(unittest.TestCase):
         self.assertEqual(second['firmware_versions'], ['L315FXXS3BZF4'])
         self.assertEqual([file['name'] for file in second['files']],
                          ['SM-L315U_L3150_Opensource_L315FXXS3BZF4.zip'])
+        self.assertEqual(second['files'][0]['sha256'], 'def')
 
     def test_build_index_uses_known_model_aliases_for_firmware_without_xx_marker(self):
         class FakeClient:
