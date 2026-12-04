@@ -27,6 +27,7 @@
   "cpio_trailers": 2,
   "module_count": 176,
   "signed_module_count": 0,
+  "kernel_release": "5.15.180-33003255-abR940XXS2CZF5",
   "modules": [
     {
       "name": "lib/modules/abc.ko",

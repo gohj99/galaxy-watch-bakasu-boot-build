@@ -63,6 +63,7 @@ class Watch6Tests(unittest.TestCase):
             self.assertEqual(row['protected_exports'], ['critical_export'])
             self.assertEqual(report['checked_module_count'], 1)
             self.assertEqual(report['unchecked_module_count'], 0)
+            self.assertEqual(report['baseline_kernel_release'], '5.15.180-test')
 
 
 if __name__ == '__main__':

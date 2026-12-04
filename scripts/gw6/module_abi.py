@@ -181,6 +181,9 @@ def make_baseline(vendor_boot: Path, output: Path) -> dict:
 def verify(baseline_path: Path, symvers_path: Path, release: str, module_protection_path: Path,
            report_path: Path) -> dict:
     baseline = json.loads(baseline_path.read_text())
+    baseline_release = baseline.get('kernel_release')
+    if not baseline_release and baseline.get('modules'):
+        baseline_release = baseline['modules'][0]['vermagic'].split(' ', 1)[0]
     symvers = {}
     for line in symvers_path.read_text().splitlines():
         fields = line.split()
@@ -212,11 +215,11 @@ def verify(baseline_path: Path, symvers_path: Path, release: str, module_protect
                      'stock_crc_entries': len(expected_crc), 'crc_mismatches': crc_mismatches,
                      'unresolved_symbols': missing_symbols, 'stock_signed': expected['signed'],
                      'protected_exports': protected_exports})
-    if baseline.get('kernel_release') != release:
+    if baseline_release != release:
         errors.append({'baseline': 'kernel_release', 'reasons': [
-            f'ABI baseline is for {baseline.get("kernel_release")!r}, not {release!r}']})
+            f'ABI baseline is for {baseline_release!r}, not {release!r}']})
     result = {'device_family': 'galaxy-watch6', 'kernel_release': release,
-              'baseline_kernel_release': baseline.get('kernel_release'),
+              'baseline_kernel_release': baseline_release,
               'baseline_vendor_boot_sha256': baseline['vendor_boot']['vendor_boot_sha256'],
               'baseline_module_count': baseline['module_count'], 'checked_module_count': len(rows),
               'unchecked_module_count': 0,
