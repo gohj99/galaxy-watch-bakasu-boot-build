@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="在浏览器本地生成 Galaxy Watch BakaSU 构建所需的 AVB RSA-4096 signing key">
+    <title>Signing key generator | Galaxy Watch BakaSU</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../README_zh-CN.md" aria-label="返回项目说明" data-i18n-aria="brandAria">
+        <span class="brand-mark" aria-hidden="true">GW</span>
+        <span>
+          <strong>Galaxy Watch</strong>
+          <small data-i18n="brandSubtitle">BakaSU boot build</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="local-badge"><span class="status-dot" aria-hidden="true"></span><span data-i18n="localBadge">仅在本机浏览器运行</span></span>
+        <div class="language-switch" aria-label="Language" role="group">
+          <button class="language-button" type="button" data-lang="en">EN</button>
+          <button class="language-button is-selected" type="button" data-lang="zh">中文</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow" data-i18n="eyebrow">AVB SIGNING TOOL / 本地工具</p>
+        <h1 id="page-title" data-i18n="pageTitle">生成你的 signing key</h1>
+        <p class="intro-copy" data-i18n="introCopy">为 GitHub Actions 构建生成一对 RSA-4096 密钥。私钥不会离开此页面所在的浏览器，生成后请立即保存两份 Base64 文本。</p>
+      </section>
+
+      <div class="workspace">
+        <aside class="guide" aria-label="使用流程" data-i18n-aria="guideAria">
+          <div class="guide-heading">
+            <span class="section-kicker" data-i18n="quickStart">QUICK START</span>
+            <h2 data-i18n="quickStartTitle">三步完成配置</h2>
+          </div>
+          <ol class="steps">
+            <li class="step is-active">
+              <span class="step-number">01</span>
+              <div><strong data-i18n="stepGenerateTitle">生成密钥</strong><p data-i18n="stepGenerateCopy">浏览器本地创建 RSA-4096 密钥对。</p></div>
+            </li>
+            <li class="step">
+              <span class="step-number">02</span>
+              <div><strong data-i18n="stepSaveTitle">保存 Base64</strong><p data-i18n="stepSaveCopy">分别复制私钥和公钥，放到安全位置。</p></div>
+            </li>
+            <li class="step">
+              <span class="step-number">03</span>
+              <div><strong data-i18n="stepGithubTitle">添加 GitHub Secret</strong><p data-i18n="stepGithubCopy">只把私钥 Base64 放入你的仓库 Actions Secret。</p></div>
+            </li>
+          </ol>
+
+          <div class="safety-note">
+            <span class="note-icon" aria-hidden="true">!</span>
+            <div><strong data-i18n="safetyTitle">私钥只显示一次</strong><p data-i18n="safetyCopy">不要把私钥提交到 Git、发到聊天或上传到第三方网站。刷新页面后无法恢复。</p></div>
+          </div>
+        </aside>
+
+        <section class="generator" aria-labelledby="generator-title">
+          <div class="generator-header">
+            <div>
+              <span class="section-kicker" data-i18n="keyMaterial">KEY MATERIAL</span>
+            <h2 id="generator-title" data-i18n="keyPairTitle">RSA-4096 key pair</h2>
+            </div>
+            <span class="algorithm-chip">SHA256_RSA4096</span>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <div class="key-visual" aria-hidden="true"><span class="key-ring"></span><span class="key-shaft"></span><span class="key-tooth"></span></div>
+            <h3 data-i18n="emptyTitle">准备生成安全密钥</h3>
+            <p data-i18n="emptyCopy">密钥会由 Web Crypto API 在本机随机生成，不会发送网络请求。</p>
+            <button id="generate-button" class="primary-button" type="button">
+              <span class="button-label" data-i18n="generateButton">生成 RSA-4096 密钥</span>
+            </button>
+            <p id="generation-status" class="status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div id="key-output" class="key-output" hidden>
+            <div class="success-banner"><span class="success-icon" aria-hidden="true">✓</span><div><strong data-i18n="successTitle">密钥已在本机生成</strong><span data-i18n="successCopy">请先复制或下载，再离开此页面。</span></div></div>
+
+            <div class="key-block">
+              <div class="key-label-row"><div><span class="key-label" data-i18n="privateLabel">PRIVATE KEY</span><span class="key-format" data-i18n="privateFormat">Base64(PEM) · 只添加到 GitHub Secret</span></div><button class="copy-button" type="button" data-copy-target="private-output"><span aria-hidden="true">▣</span><span class="button-label" data-i18n="copyPrivate">复制私钥</span></button></div>
+              <textarea id="private-output" class="key-text" readonly spellcheck="false" aria-label="私钥 Base64"></textarea>
+              <p class="field-hint" data-i18n="privateHint">名称：<code>AVB_PRIVATE_KEY_B64</code> · 不要公开、提交或上传。</p>
+            </div>
+
+            <div class="key-block public-block">
+              <div class="key-label-row"><div><span class="key-label" data-i18n="publicLabel">PUBLIC KEY</span><span class="key-format" data-i18n="publicFormat">Base64(PEM) · 可用于公开备份</span></div><button class="copy-button" type="button" data-copy-target="public-output"><span aria-hidden="true">▣</span><span class="button-label" data-i18n="copyPublic">复制公钥</span></button></div>
+              <textarea id="public-output" class="key-text" readonly spellcheck="false" aria-label="公钥 Base64"></textarea>
+              <p class="field-hint" data-i18n="publicHint">公钥不能替代 GitHub Secret 中的私钥；建议和私钥分开保存。</p>
+            </div>
+
+            <div class="output-actions">
+              <button id="download-button" class="secondary-button" type="button"><span aria-hidden="true">↓</span><span class="button-label" data-i18n="downloadButton">下载密钥备份</span></button>
+              <button id="regenerate-button" class="text-button" type="button" data-i18n="regenerateButton">重新生成</button>
+            </div>
+          </div>
+
+          <div id="error-state" class="error-state" hidden role="alert"></div>
+        </section>
+      </div>
+
+      <section class="github-guide" aria-labelledby="github-title">
+        <div class="github-heading">
+            <span class="section-kicker" data-i18n="githubKicker">GITHUB ACTIONS</span>
+          <h2 id="github-title" data-i18n="githubTitle">把私钥添加到仓库 Secret</h2>
+          <p data-i18n="githubIntro">完成生成后，在你 Fork 的仓库中按下面路径创建 Secret。GitHub 会在日志中自动隐藏 Secret 的值。</p>
+        </div>
+        <ol class="github-steps">
+          <li><span>1</span><div><strong data-i18n="githubStep1Title">打开仓库设置</strong><p data-i18n="githubStep1Copy">进入你的 Fork 仓库，点击 <b>Settings</b>。</p></div></li>
+          <li><span>2</span><div><strong data-i18n="githubStep2Title">进入 Actions secrets</strong><p data-i18n="githubStep2Copy">选择 <b>Secrets and variables → Actions</b>，点击 <b>New repository secret</b>。</p></div></li>
+          <li><span>3</span><div><strong data-i18n="githubStep3Title">填写 Secret</strong><p data-i18n="githubStep3Copy">Name 填 <code>AVB_PRIVATE_KEY_B64</code>，Value 粘贴上方的<strong>私钥 Base64</strong>，然后保存。</p></div></li>
+        </ol>
+        <div class="secret-callout"><span class="lock-icon" aria-hidden="true">▣</span><div><strong data-i18n="secretTitle">只粘贴私钥</strong><p data-i18n="secretCopy">不要把公钥或 PEM 头尾单独粘贴到 Secret。这里需要的是完整的 Base64(PEM) 私钥文本。</p></div><a href="https://github.com" target="_blank" rel="noreferrer"><span data-i18n="openGithub">打开 GitHub</span> <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </main>
+
+    <footer><span data-i18n="footerName">Galaxy Watch BakaSU boot build</span><span data-i18n="footerPrivacy">本页面不上传任何密钥材料</span></footer>
+  </body>
+</html>
