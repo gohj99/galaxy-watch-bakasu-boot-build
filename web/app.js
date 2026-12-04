@@ -31,7 +31,10 @@ const translations = {
   },
 };
 
-let currentLanguage = localStorage.getItem('gw-bakasu-key-language') || 'zh';
+const savedLanguage = localStorage.getItem('gw-bakasu-key-language');
+const browserLanguage = (navigator.language || navigator.userLanguage || '').toLowerCase();
+// Use the browser locale only on the first visit; a manual choice wins afterward.
+let currentLanguage = savedLanguage || (browserLanguage.startsWith('en') ? 'en' : 'zh');
 let keyMaterial = null;
 let isGenerating = false;
 
