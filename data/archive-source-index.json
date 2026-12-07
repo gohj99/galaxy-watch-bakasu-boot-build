@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T10:37:37+00:00",
-  "item_count": 5097,
+  "generated_at": "2026-12-07T11:48:48+00:00",
+  "item_count": 5102,
   "items": [
     {
       "archive_item": "samsung-opensource-14394",
@@ -132563,6 +132563,23 @@
       "files": []
     },
     {
+      "archive_item": "samsung-opensource-9802",
+      "models": [
+        "SM-T337A"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-T337A_NA_LL_Opensource.zip",
+          "size": 149517189,
+          "sha256": null,
+          "sha1": "3794fbcdaa11bd2d1a4d7e29bcc66ea31032d40b",
+          "md5": "50530c002bf8f77dde50e551c6243cf5",
+          "source": "original"
+        }
+      ]
+    },
+    {
       "archive_item": "samsung-opensource-9798",
       "models": [
         "SM-G977B"
@@ -133425,6 +133442,23 @@
           "sha256": null,
           "sha1": "6e7719bbe5d15a16b2480a209461edbd14df57b1",
           "md5": "cf808c5f92e886d453f36d19ba8cb2a0",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-9182",
+      "models": [
+        "SM-J410G"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-J410G_LATIN_OO_Opensource.zip",
+          "size": 177677699,
+          "sha256": null,
+          "sha1": "534ea8e385bc715470abe747f92942d27f1fb362",
+          "md5": "2f34a476d09d7c8bc6ac22a7b936f23d",
           "source": "original"
         }
       ]
@@ -134653,6 +134687,23 @@
       ]
     },
     {
+      "archive_item": "samsung-opensource-8278",
+      "models": [
+        "SM-T800"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-T800_SWA_MM_Opensource.zip",
+          "size": 148143033,
+          "sha256": null,
+          "sha1": "b5e9587982dac149403c71b9c522b7a2004861fd",
+          "md5": "e14e0a9ec1bf957ce0c4bfbcf24ad6c1",
+          "source": "original"
+        }
+      ]
+    },
+    {
       "archive_item": "samsung-opensource-8277",
       "models": [
         "SM-T531"
@@ -135301,6 +135352,23 @@
           "sha256": null,
           "sha1": "fc18d02fabffde1da85eaf9d73ae9d6b08be03a4",
           "md5": "0e0915879ebb9dea8e220066105ac119",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-7998",
+      "models": [
+        "SM-J250Y"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-J250Y_EUR_NN_Opensource.zip",
+          "size": 191692371,
+          "sha256": null,
+          "sha1": "3b721f7f2c7715cc26db013aa912f2e14e241e1b",
+          "md5": "3eed8bbbce61ba6f42ec3a5b9431b7fc",
           "source": "original"
         }
       ]
@@ -137219,6 +137287,23 @@
       "models": [],
       "firmware_versions": [],
       "files": []
+    },
+    {
+      "archive_item": "samsung-opensource-6791",
+      "models": [
+        "SM-T800"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-T800_EUR_MM_Opensource.zip",
+          "size": 170732159,
+          "sha256": null,
+          "sha1": "a03ed2e6b5c0ac09326c63f7379dfa1ce9d09f9d",
+          "md5": "7bf50944c5c48108008f7951df2b593d",
+          "source": "original"
+        }
+      ]
     },
     {
       "archive_item": "samsung-opensource-6754",
