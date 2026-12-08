@@ -1,8 +1,152 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-07T11:48:48+00:00",
-  "item_count": 5102,
+  "generated_at": "2026-12-08T13:28:47+00:00",
+  "item_count": 5106,
   "items": [
+    {
+      "archive_item": "samsung-opensource-14398",
+      "models": [
+        "SM-X940"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-X940_17_Opensource.zip",
+          "size": 375017617,
+          "sha256": null,
+          "sha1": "2f00f7e0df51ef94428d9b2c7c90e46317d250e0",
+          "md5": "ed8994f7c162055c202e50122efe9eec",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14397",
+      "models": [
+        "SM-E346B",
+        "SM-M346B",
+        "SM-M346B1",
+        "SM-M346B2"
+      ],
+      "firmware_versions": [
+        "E346BXXSEFZH9",
+        "M346B1DXSEFZH9",
+        "M346B2XUSEFZH9",
+        "M346B2ZHSEFZH9",
+        "M346BXXSEFZH9"
+      ],
+      "files": [
+        {
+          "name": "SM-E346B_SWA_16_Opensource_dts.zip",
+          "size": 112788,
+          "sha256": null,
+          "sha1": "f7f7a512b6dae5870c03d1ab718100851897d30d",
+          "md5": "063d548bb45a97d4390886788586805b",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B2_CHN_16_Opensource_dts.zip",
+          "size": 111112,
+          "sha256": null,
+          "sha1": "1422fa43cc4b830380aa72b85004699fbfce3a0d",
+          "md5": "0ce3c400d94922b58d1c6d75a327db55",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B2_MEA_16_Opensource_dts.zip",
+          "size": 111830,
+          "sha256": null,
+          "sha1": "de6f220a8afba8067ec784809f791a40d5f9314f",
+          "md5": "d16fd339d2977e00f4bff8e81dc279b5",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B_16_Opensource.zip",
+          "size": 278499914,
+          "sha256": null,
+          "sha1": "75fa9a82930a530f115eda9d2a93f083239c5b38",
+          "md5": "654eec3ed9a9501dcde3b138b992b95b",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B_16_Opensource_M346BXXSEFZH9_E346BXXSEFZH9_M346B1DXSEFZH9_M346B2XUSEFZH9_M346B2ZHSEFZH9.zip",
+          "size": 14527,
+          "sha256": null,
+          "sha1": "18550fb4cf89d4d04ace868d1597e4ce33454a89",
+          "md5": "0f5d86ce4b8d7f1fb8ba6d2d9af26365",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14396",
+      "models": [
+        "SM-F9360"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-F9360_CHN_16_Opensource.zip",
+          "size": 606733865,
+          "sha256": null,
+          "sha1": "ef17c860d1276a2f572e7f496f340f19c8172315",
+          "md5": "396b91db9fb1db173d64c5c8a747d2a4",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14395",
+      "models": [
+        "SM-E346B",
+        "SM-M346B",
+        "SM-M346B1",
+        "SM-M346B2"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-E346B_SWA_17_Opensource_dts.zip",
+          "size": 954743,
+          "sha256": null,
+          "sha1": "53bf57eeb3fa17c67820b0df1b5cfca3540c8690",
+          "md5": "45fdb6cf1c22f3b7f200cf2d94d832c2",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B1_17_Opensource_dts.zip",
+          "size": 954583,
+          "sha256": null,
+          "sha1": "6460361e7aa950c298cbb25ae6b53a5090e082d8",
+          "md5": "21107aad0796aa381c0debe1efd7e394",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B2_CHN_17_Opensource_dts.zip",
+          "size": 949301,
+          "sha256": null,
+          "sha1": "667ebc01fa759098e8a3aae3668543289f912da5",
+          "md5": "33db981efba0fd6755b3cad8653e9301",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B2_MEA_17_Opensource_dts.zip",
+          "size": 954710,
+          "sha256": null,
+          "sha1": "0297b6512eaabcb9e5e76c2524c5a770ab01bcfa",
+          "md5": "a9e158ff0fb1e87d4259eedf270eb640",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B_17_Opensource.zip",
+          "size": 444464809,
+          "sha256": null,
+          "sha1": "9d0bf24ce9ce301e2d9fc9ab90f3cca43d42ac5f",
+          "md5": "873817d7f4fad7b46f39c1ba33cc7a79",
+          "source": "original"
+        }
+      ]
+    },
     {
       "archive_item": "samsung-opensource-14394",
       "models": [
@@ -1897,7 +2041,9 @@
       "models": [
         "SM-M356B"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "M356BXXSAEZK3"
+      ],
       "files": [
         {
           "name": "SM-M356B_17_Opensource.zip",
@@ -1905,6 +2051,14 @@
           "sha256": null,
           "sha1": "e25ca9cad717df2ce990ad08bd2480772173b785",
           "md5": "2c43479d80693fa09ddd2e8113ca40d0",
+          "source": "original"
+        },
+        {
+          "name": "SM-M356B_17_Opensource_M356BXXSAEZK3.zip",
+          "size": 203066,
+          "sha256": null,
+          "sha1": "7e03a51983cc283c5aa0634dd905a8e0913cfb63",
+          "md5": "0973a045a12b64175531081e07a36398",
           "source": "original"
         }
       ]
@@ -2723,10 +2877,16 @@
     {
       "archive_item": "samsung-opensource-14325",
       "models": [
-        "SM-S926B"
+        "SM-S926B",
+        "SM-S926N"
       ],
       "firmware_versions": [
-        "S926BXXSIEZJ1"
+        "S926BXXSIEZJ1",
+        "S926BXXSJEZK1",
+        "S926BXXUIEZJB",
+        "S926NKSSIEZJ1",
+        "S926NKSSJEZK1",
+        "S926NKSUIEZJB"
       ],
       "files": [
         {
@@ -2738,11 +2898,27 @@
           "source": "original"
         },
         {
-          "name": "SM-S926B_17_Opensource_S926BXXSIEZJ1.zip",
-          "size": 47410,
+          "name": "SM-S926B_17_Opensource_S926BXXSIEZJ1_S926NKSSIEZJ1_S926BXXUIEZJB_S926NKSUIEZJB.zip",
+          "size": 1194465,
           "sha256": null,
-          "sha1": "6126b3757f57dd18226b734dbac659bf1e347a76",
-          "md5": "20a79f3e9afe4d23574cda80e04383e0",
+          "sha1": "a5b82049a58a57ceb8d8f0d34b2f67056fb47c96",
+          "md5": "6f1ced2571391ed464b16385330ee005",
+          "source": "original"
+        },
+        {
+          "name": "SM-S926B_17_Opensource_S926BXXSJEZK1_S926NKSSJEZK1.zip",
+          "size": 1337715,
+          "sha256": null,
+          "sha1": "1110b93fd60711a64a4cf585b660030c141c0284",
+          "md5": "bf883d8626701b91c09c222ca885560e",
+          "source": "original"
+        },
+        {
+          "name": "SM-S926N_KOR_17_Opensource_dts.zip",
+          "size": 1296848,
+          "sha256": null,
+          "sha1": "20cbf797eb439c1af4fea32223d6006cb1028155",
+          "md5": "e565843d7af146d6baa66e6a74ea46a3",
           "source": "original"
         }
       ]
@@ -27105,12 +27281,29 @@
     {
       "archive_item": "samsung-opensource-13837",
       "models": [
+        "SM-M346B1",
         "SM-M346B2"
       ],
       "firmware_versions": [
-        "M346B2ZHS2AWI6"
+        "M346B1DXU2AWIC"
       ],
       "files": [
+        {
+          "name": "SM-M346B1_13_Opensource_M346B1DXU2AWIC.zip",
+          "size": 131378,
+          "sha256": null,
+          "sha1": "e53513a73fa17b84c12725009a02216afcacf1e0",
+          "md5": "2fe52a1b9d7633809d343ac0ac07dfee",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B1_13_Opensource_dts.zip",
+          "size": 112791,
+          "sha256": null,
+          "sha1": "c585341a975332810e9ee05b7977e0fa17e8015b",
+          "md5": "bdf413157ce5d7efa9f71a056df9be18",
+          "source": "original"
+        },
         {
           "name": "SM-M346B2_HKTW_13_Opensource.zip",
           "size": 287230118,
@@ -27120,11 +27313,11 @@
           "source": "original"
         },
         {
-          "name": "SM-M346B2_HKTW_13_Opensource_M346B2ZHS2AWI6.zip",
-          "size": 3385,
+          "name": "SM-M346B2_MEA_13_Opensource_dts.zip",
+          "size": 111204,
           "sha256": null,
-          "sha1": "3b8044fa188a3c99df66d1db8ab93b834e9b2752",
-          "md5": "96efcb8674d7a646342f866e2eac54e5",
+          "sha1": "8251cb93044dfe31f315b0922551a9952b1a12e8",
+          "md5": "12be0601832f2731162d8b0465870577",
           "source": "original"
         }
       ]
@@ -45740,7 +45933,16 @@
       "archive_item": "samsung-opensource-13374",
       "models": [],
       "firmware_versions": [],
-      "files": []
+      "files": [
+        {
+          "name": "26_DTV_RoseM.zip",
+          "size": 844102688,
+          "sha256": null,
+          "sha1": "571d37bcdb23bf0951bea9e7f2ed0b17b6a2dbab",
+          "md5": "a96d60a3010f6f15eab8d1d272f28179",
+          "source": "original"
+        }
+      ]
     },
     {
       "archive_item": "samsung-opensource-13373",
@@ -50927,16 +51129,103 @@
     {
       "archive_item": "samsung-opensource-13209",
       "models": [
-        "SM-X510"
+        "SM-X510",
+        "SM-X516B",
+        "SM-X518U",
+        "SM-X616B",
+        "SM-X616J"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "SCT22KDS8CYG2",
+        "SCT22KDS9CYI2",
+        "SCT22KDU7CYE4",
+        "X510XXS8CYG1",
+        "X516BXXS8CYG1",
+        "X518USQS9CYF1",
+        "X518USQSACYH2",
+        "X518UVLS9CYF1",
+        "X518UVLSACYH2",
+        "X616BXXS8CYG1"
+      ],
       "files": [
         {
-          "name": "SM-X510_EUR_15_Opensource.zip",
+          "name": "SM-X510_15_Opensource.zip",
           "size": 283342905,
           "sha256": null,
           "sha1": "0f48f073de0182c093d840a99b572b6cbc181f30",
           "md5": "341b53b580d09739742f7e4ee901072f",
+          "source": "original"
+        },
+        {
+          "name": "SM-X510_15_Opensource_X510XXS8CYG1_X516BXXS8CYG1_X616BXXS8CYG1.zip",
+          "size": 47758,
+          "sha256": null,
+          "sha1": "b31a5bec8ae167cc8c977520169652edd9d2f68a",
+          "md5": "1eebc3ed65eecd9c63d1238b3bc4ce50",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516B_15_Opensource_dts.zip",
+          "size": 161674,
+          "sha256": null,
+          "sha1": "80e9a096a719a4f287478de9aafd734037671efe",
+          "md5": "a915dec1752308796c61a8e0f2196eb9",
+          "source": "original"
+        },
+        {
+          "name": "SM-X518U_15_Opensource_X518USQS9CYF1_X518UVLS9CYF1.zip",
+          "size": 199949,
+          "sha256": null,
+          "sha1": "cb3964d578fce867ff4ad3a990ce9e36ef114fa6",
+          "md5": "7c153854577b2db9c5f571eabd5d5e95",
+          "source": "original"
+        },
+        {
+          "name": "SM-X518U_15_Opensource_X518USQSACYH2_X518UVLSACYH2.zip",
+          "size": 220126,
+          "sha256": null,
+          "sha1": "aaa36024649ed12cdca25985c34a9890e225504d",
+          "md5": "98321750f45c9fbf856cd54cfac85798",
+          "source": "original"
+        },
+        {
+          "name": "SM-X518U_NA_15_Opensource_dts.zip",
+          "size": 179694,
+          "sha256": null,
+          "sha1": "71241a65248fd5cad2b479bd169e71c892d4a077",
+          "md5": "b738c41acf4cc4c90625d2e2cf026a84",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616B_15_Opensource_dts.zip",
+          "size": 366332,
+          "sha256": null,
+          "sha1": "1de4d9c0065819738881ddc40bbf2c8465f3c3c9",
+          "md5": "76f7544b3752ce802a0ffe90461b8307",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616J_15_Opensource_SCT22KDS8CYG2.zip",
+          "size": 347409,
+          "sha256": null,
+          "sha1": "8bb9b9c1fd7f19d7642185e20f498dc1ac762d54",
+          "md5": "feaa0a425154f65b77fac61bc5242488",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616J_15_Opensource_SCT22KDS9CYI2.zip",
+          "size": 409253,
+          "sha256": null,
+          "sha1": "ccc867920f80bc0232a8da52773bd5ec320f3337",
+          "md5": "a2113e124c91168daf0ccceb05564cc7",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616J_15_Opensource_SCT22KDU7CYE4.zip",
+          "size": 300092,
+          "sha256": null,
+          "sha1": "3c16c4182c1a455c3172ecae85566a1e0cde0312",
+          "md5": "ab8dfc375f258ace147bde0340fdd8ca",
           "source": "original"
         }
       ]
@@ -61408,7 +61697,7 @@
       "firmware_versions": [],
       "files": [
         {
-          "name": "SM-M346B_SWA_14_Opensource.zip",
+          "name": "SM-M346B_14_Opensource.zip",
           "size": 276978550,
           "sha256": null,
           "sha1": "e69402ea9a21c97589c6d908fc25322ecb15aa17",
@@ -66349,16 +66638,97 @@
     {
       "archive_item": "samsung-opensource-12703",
       "models": [
-        "SM-X516B"
+        "SM-X510",
+        "SM-X516B",
+        "SM-X516N",
+        "SM-X518U",
+        "SM-X610",
+        "SM-X616B",
+        "SM-X616J",
+        "SM-X616N"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "X510XXS6BXJ1",
+        "X516BXXS6BXJ1",
+        "X516NKOS6BXJ1",
+        "X518USQS7BXJ2",
+        "X518USQS7BXJ3",
+        "X518UVLS7BXJ2",
+        "X610XXS6BXJ1",
+        "X616BXXS6BXJ1",
+        "X616NKOS6BXJ1"
+      ],
       "files": [
         {
-          "name": "SM-X516B_EUR_14_Opensource.zip",
+          "name": "SM-X510_14_Opensource_dts.zip",
+          "size": 147744,
+          "sha256": null,
+          "sha1": "f8e4c253224a032537691ac0219685e7d74bf21b",
+          "md5": "ed31449f4993c13384b63490572efca6",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516B_14_Opensource.zip",
           "size": 279843041,
           "sha256": null,
           "sha1": "25977d53b0c0035e1cbc95a384152f74e28fd30d",
           "md5": "71246bfa10f075b96b38e3bf490512db",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516N_14_Opensource_X516NKOS6BXJ1_X616NKOS6BXJ1_X518USQS7BXJ2_X518UVLS7BXJ2_X518USQS7BXJ3_X516BXXS6BXJ1_X510XXS6BXJ1_X610XXS6BXJ1_X616BXXS6BXJ1.zip",
+          "size": 153516,
+          "sha256": null,
+          "sha1": "486328106ce6b62eead3a37afc83e05d30b0f2db",
+          "md5": "79a4a89ec73362edc66356740b820a2e",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516N_KOR_14_Opensource_dts.zip",
+          "size": 148519,
+          "sha256": null,
+          "sha1": "c039fecb0db02b19919fc4321f38d7389a848122",
+          "md5": "337cdd76822b9538ed1e77a2d7204a7b",
+          "source": "original"
+        },
+        {
+          "name": "SM-X518U_NA_14_Opensource_dts.zip",
+          "size": 180632,
+          "sha256": null,
+          "sha1": "161850897e9430597da374f46029c1ff881435f3",
+          "md5": "452495cf90cb771837eb11faa8bd32bb",
+          "source": "original"
+        },
+        {
+          "name": "SM-X610_14_Opensource_dts.zip",
+          "size": 272807,
+          "sha256": null,
+          "sha1": "575c49d21829377cbfd37ad4010b43bf9c1ed75d",
+          "md5": "d7040c857d32f27e66819037073a3f05",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616B_14_Opensource_dts.zip",
+          "size": 366570,
+          "sha256": null,
+          "sha1": "3ae016d0f2531387a451dc4d6505a3c9e9018616",
+          "md5": "74c646d1a6f5f60499014ccfd771c0f6",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616J_JPN_14_Opensource_dts.zip",
+          "size": 273912,
+          "sha256": null,
+          "sha1": "8c56a894afb4ee7f46157906eb0181563c8bad50",
+          "md5": "64870b6b2eac56936dfcc2431249b044",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616N_KOR_14_Opensource_dts.zip",
+          "size": 265541,
+          "sha256": null,
+          "sha1": "a473070a18b5e1cf2b0299ae1e10f5489b3e5560",
+          "md5": "a6c704c51b28f0e4e56a7dc5d203e548",
           "source": "original"
         }
       ]
@@ -74201,16 +74571,138 @@
     {
       "archive_item": "samsung-opensource-12444",
       "models": [
-        "SM-X510"
+        "SM-X510",
+        "SM-X516B",
+        "SM-X516N",
+        "SM-X518U",
+        "SM-X610",
+        "SM-X616B",
+        "SM-X616J",
+        "SM-X616N"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "SCT22KDS4BXF1",
+        "SCT22KDU5BXG5",
+        "X510XXS4BXE2",
+        "X510XXU4BXE3",
+        "X510XXU5BXG5",
+        "X510XXU5BXGE",
+        "X516BXXS4BXE2",
+        "X516BXXU4BXE3",
+        "X516BXXU5BXG8",
+        "X516BXXU5BXGE",
+        "X516NKOU5BXG5",
+        "X518USQS4BXE1",
+        "X518USQS5BXG2",
+        "X518USQU5BXG6",
+        "X518USQU5BXGC",
+        "X518UVLS4BXE1",
+        "X518UVLU5BXH1",
+        "X610XXS4BXE2",
+        "X610XXU4BXE3",
+        "X610XXU5BXG5",
+        "X610XXU5BXGE",
+        "X616BXXS4BXE2",
+        "X616BXXU4BXE3",
+        "X616BXXU5BXG8",
+        "X616BXXU5BXGE",
+        "X616NKOU5BXG5"
+      ],
       "files": [
         {
-          "name": "SM-X510_EUR_14_Opensource.zip",
+          "name": "SM-X510_14_Opensource.zip",
           "size": 279654516,
           "sha256": null,
           "sha1": "ee9cd79bb3860e8b725f8b7a0a81b69e709a7574",
           "md5": "f50a2d0745a29fb6681fa3ac35c957e6",
+          "source": "original"
+        },
+        {
+          "name": "SM-X510_14_Opensource_X510XXS4BXE2_X518USQS4BXE1_X518UVLS4BXE1_X516BXXS4BXE2_X610XXS4BXE2_X616BXXS4BXE2.zip",
+          "size": 25874,
+          "sha256": null,
+          "sha1": "859cf974e07eca54bf821de6866e2c1b6235f3e4",
+          "md5": "57408fe6fa61f726f0999cca76633f5c",
+          "source": "original"
+        },
+        {
+          "name": "SM-X510_14_Opensource_X510XXU4BXE3_X516BXXU4BXE3_X610XXU4BXE3_X616BXXU4BXE3_SCT22KDS4BXF1_X518USQS5BXG2.zip",
+          "size": 26240,
+          "sha256": null,
+          "sha1": "949c58e099a7051c46801e133b361c30bfddd057",
+          "md5": "a28d71cbf946d7edf1d18720e9bdb46d",
+          "source": "original"
+        },
+        {
+          "name": "SM-X510_14_Opensource_X510XXU5BXG5_SCT22KDU5BXG5_X516NKOU5BXG5_X610XXU5BXG5_X616NKOU5BXG5_X518USQU5BXG6_X516BXXU5BXG8.zip",
+          "size": 92462,
+          "sha256": null,
+          "sha1": "86936102e37432e27cda6e1b0cdbd9b4d8f45de1",
+          "md5": "6b2d1adc93ce4a7edc8bb0b7ad1bf735",
+          "source": "original"
+        },
+        {
+          "name": "SM-X510_14_Opensource_X616BXXU5BXG8_X518USQU5BXGC_X510XXU5BXGE_X516BXXU5BXGE_X610XXU5BXGE_X616BXXU5BXGE_X518UVLU5BXH1.zip",
+          "size": 92836,
+          "sha256": null,
+          "sha1": "3211e216bcf11f239fc65ac74097c61c090f0198",
+          "md5": "c13666567226fbf7cafa79758d345301",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516B_14_Opensource_dts.zip",
+          "size": 176940,
+          "sha256": null,
+          "sha1": "b919deb4dc6137e022ea9419abed65ea09034fb4",
+          "md5": "52cbe6a8f483024bfbf7bd46016e4876",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516N_KOR_14_Opensource_dts.zip",
+          "size": 148364,
+          "sha256": null,
+          "sha1": "2b69836f6fa24380aff160e4dd3dab2cd21a0bb8",
+          "md5": "6e8a5fcf9dfab263f6d289503e379d30",
+          "source": "original"
+        },
+        {
+          "name": "SM-X518U_NA_14_Opensource_dts.zip",
+          "size": 178195,
+          "sha256": null,
+          "sha1": "2f7628e6d8e0f0bad10da7c04769f2db603fa590",
+          "md5": "ee75c7b32ca34e67b7098d16842a2fab",
+          "source": "original"
+        },
+        {
+          "name": "SM-X610_14_Opensource_dts.zip",
+          "size": 262515,
+          "sha256": null,
+          "sha1": "1dbc2abdc08fe9bffc9775e768bce74f80b1011c",
+          "md5": "4f3186fc96385e446abe57ca8257ae81",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616B_14_Opensource_dts.zip",
+          "size": 363876,
+          "sha256": null,
+          "sha1": "310932cba7f2647b749cd37b82337e62fc3e14dd",
+          "md5": "de7485ad2dec64113f775b0de1090e55",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616J_JPN_14_Opensource_dts.zip",
+          "size": 272016,
+          "sha256": null,
+          "sha1": "a515454a3066639341e987409520d81dafe77d1c",
+          "md5": "5277194b541ab60e36bb9087763416a3",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616N_KOR_Opensource_dts.zip",
+          "size": 273927,
+          "sha256": null,
+          "sha1": "878d43cbc3cb3ad3bdaf87d991da65ffeafb8b0d",
+          "md5": "6aff1cce4b853d6bac851f8a00335650",
           "source": "original"
         }
       ]
@@ -80069,16 +80561,126 @@
     {
       "archive_item": "samsung-opensource-12240",
       "models": [
-        "SM-X516N"
+        "SM-X510",
+        "SM-X516B",
+        "SM-X516N",
+        "SM-X518U",
+        "SM-X610",
+        "SM-X616B",
+        "SM-X616J",
+        "SM-X616N"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "SCT22KDS2BXB2",
+        "SCT22KDS3BXD6",
+        "SCT22KDU1BWL3",
+        "X510XXS2BXB3",
+        "X510XXS3BXD6",
+        "X510XXS3BXD7",
+        "X516BXXS2BXA7",
+        "X516BXXS3BXD6",
+        "X516BXXU3BXDA",
+        "X516NKOS2BXA8",
+        "X516NKOS3BXD6",
+        "X518USQS2BXA8",
+        "X518USQS3BXD2",
+        "X518UVLU1BXA5",
+        "X610XXS2BXB3",
+        "X610XXS3BXD6",
+        "X610XXS3BXD7",
+        "X616BXXS2BXA7",
+        "X616BXXS3BXD6",
+        "X616BXXU3BXDA",
+        "X616NKOS2BXA8",
+        "X616NKOS3BXD6"
+      ],
       "files": [
         {
-          "name": "SM-X516N_KOR_14_Opensource.zip",
+          "name": "SM-X510_14_Opensource_dts.zip",
+          "size": 147988,
+          "sha256": null,
+          "sha1": "02db4cd5e188b4002acd8f0ad49a6f384156469e",
+          "md5": "36d5f422ed64554167071577d01e8405",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516B_14_Opensource_dts.zip",
+          "size": 178986,
+          "sha256": null,
+          "sha1": "eb1cd9735208180bcf75e995fb1b208a3f9674b7",
+          "md5": "6064a43278640150f36a4c2a701df441",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516N_14_Opensource.zip",
           "size": 279615418,
           "sha256": null,
           "sha1": "27652ded6657649af4e9cfc692116223d4b770ab",
           "md5": "0a81a1a485f618823d7b9aa390e3ac9c",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516N_14_Opensource_X516NKOS2BXA8_X518UVLU1BXA5_X516BXXS2BXA7_X616BXXS2BXA7_X518USQS2BXA8_X616NKOS2BXA8_X510XXS2BXB3_X610XXS2BXB3.zip",
+          "size": 181324,
+          "sha256": null,
+          "sha1": "527e67215fee71749ed81e31eb820d6955720a3d",
+          "md5": "461af723a6693cea2f6846e8a5584d30",
+          "source": "original"
+        },
+        {
+          "name": "SM-X516N_14_Opensource_X516NKOS3BXD6_X518USQS3BXD2_X510XXS3BXD6_X516BXXS3BXD6_X610XXS3BXD6_X616BXXS3BXD6_X616NKOS3BXD6_X510XXS3BXD7_X610XXS3BXD7_X516BXXU3BXDA_X616BXXU3BXDA.zip",
+          "size": 199295,
+          "sha256": null,
+          "sha1": "bc7176f7647455afc8ec197616f59ee693b09de8",
+          "md5": "e6d495195e4cedd20426bb041d0810fa",
+          "source": "original"
+        },
+        {
+          "name": "SM-X518U_NA_14_Opensource_dts.zip",
+          "size": 175644,
+          "sha256": null,
+          "sha1": "dbe4f5b764ed637a390975535239791a1c3ae0f8",
+          "md5": "206b20a3f51b71bb69a7749537ece42d",
+          "source": "original"
+        },
+        {
+          "name": "SM-X610_14_Opensource_dts.zip",
+          "size": 272241,
+          "sha256": null,
+          "sha1": "2f86182c04053a3f7202c939ebb18c6b7fc64f39",
+          "md5": "ab78e57aba0b76031c94f4fa8bea6fe9",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616B_14_Opensource_dts.zip",
+          "size": 364994,
+          "sha256": null,
+          "sha1": "6674f54dcd22ee322274f57a9ea77e46852d010c",
+          "md5": "610a77d1cb80aef13fe809b642477dbb",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616J_14_Opensource_SCT22KDS3BXD6.zip",
+          "size": 425639,
+          "sha256": null,
+          "sha1": "5b0ec7c012d016b6b587bc832b370a19e3dcc8da",
+          "md5": "d47fc47c39ba0d9218f72bc5f877bde0",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616J_14_Opensource_SCT22KDU1BWL3_SCT22KDS2BXB2.zip",
+          "size": 408579,
+          "sha256": null,
+          "sha1": "c4d65c75829a213c783de911810fd578f20c51b9",
+          "md5": "6d389a3e8a5c0c9f6f0eba7209e36256",
+          "source": "original"
+        },
+        {
+          "name": "SM-X616N_KOR_14_Opensource_dts.zip",
+          "size": 273078,
+          "sha256": null,
+          "sha1": "991eaa9533a1380a53ed2551c2a3c7ac9e73b1d5",
+          "md5": "cbc72aa6bf4105b79562c34bdc9eb958",
           "source": "original"
         }
       ]
@@ -88811,16 +89413,45 @@
     {
       "archive_item": "samsung-opensource-11988",
       "models": [
+        "SM-E346B",
         "SM-M346B"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "E346BXXU2AWI2",
+        "M346BXXS2AWK1",
+        "M346BXXU2AWH4"
+      ],
       "files": [
+        {
+          "name": "SM-E346B_13_SWA_Opensource_dts.zip",
+          "size": 112750,
+          "sha256": null,
+          "sha1": "6dddf7a2040a9b9b1140fb2b75c6b03622fbd78d",
+          "md5": "520f7c960b895e1245edcebf9a8ad3ea",
+          "source": "original"
+        },
         {
           "name": "SM-M346B_13_Opensource.zip",
           "size": 286989543,
           "sha256": null,
           "sha1": "eee5936f4cdcb240c2352d7b8ab275803e30a21f",
           "md5": "e2d8ce4faa64ebadb24451537efd0332",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B_13_Opensource_M346BXXS2AWK1.zip",
+          "size": 2516981,
+          "sha256": null,
+          "sha1": "19751ff23735ac6fe53ad4f4bd764fdb59ca7154",
+          "md5": "205c20d91b57684f7f3bc67388835a1a",
+          "source": "original"
+        },
+        {
+          "name": "SM-M346B_13_Opensource_M346BXXU2AWH4_E346BXXU2AWI2.zip",
+          "size": 2428017,
+          "sha256": null,
+          "sha1": "7f615ff90d8662a4a85c3bc95b810c4b7bfe4ffa",
+          "md5": "5afbc318d6d4dfb905f7c1ddb7e6fe41",
           "source": "original"
         }
       ]
