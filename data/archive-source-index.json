@@ -1,8 +1,88 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-09T15:07:41+00:00",
-  "item_count": 5108,
+  "generated_at": "2026-12-10T17:00:19+00:00",
+  "item_count": 5113,
   "items": [
+    {
+      "archive_item": "samsung-opensource-14404",
+      "models": [
+        "SM-F7210"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-F7210_CHN_16_Opensource.zip",
+          "size": 605548262,
+          "sha256": null,
+          "sha1": "59afc09aa6bad197e558fae63ed3eb35735cc3bf",
+          "md5": "401f38f5cd3fc57f9f02103d0fa34950",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14403",
+      "models": [
+        "SM-W9023"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-W9023_CHN_16_Opensource.zip",
+          "size": 605545073,
+          "sha256": null,
+          "sha1": "87e488763c05b94cbebf81c0003bae4af424d2c8",
+          "md5": "87090798c09e25efc0ba4cef75c77b03",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14402",
+      "models": [
+        "SM-S9480",
+        "SM-S9480V"
+      ],
+      "firmware_versions": [
+        "S9480ZHS4BZIG",
+        "S9480ZHS6BZK1",
+        "S9480ZHU5BZJA"
+      ],
+      "files": [
+        {
+          "name": "SM-S9480V_HKTW_17_Opensource.zip",
+          "size": 523861394,
+          "sha256": null,
+          "sha1": "7f6b9ef87b7bea344d3a19db5286995abd3672bd",
+          "md5": "e2d2c3e46275fac2cc6ff9b17957baec",
+          "source": "original"
+        },
+        {
+          "name": "SM-S9480V_HKTW_17_Opensource_S9480ZHS4BZIG.zip",
+          "size": 1688902,
+          "sha256": null,
+          "sha1": "77781d946ec23b9edfcd221360170d51fbeeb005",
+          "md5": "8f830b581dca4e3522c953b236dd67e9",
+          "source": "original"
+        },
+        {
+          "name": "SM-S9480V_HKTW_17_Opensource_S9480ZHS6BZK1.zip",
+          "size": 1230545,
+          "sha256": null,
+          "sha1": "ab77dd9cf2830d42c953fc94e641791c8f849e47",
+          "md5": "8fe9492215eb560290a15cc66c892ca4",
+          "source": "original"
+        },
+        {
+          "name": "SM-S9480V_HKTW_17_Opensource_S9480ZHU5BZJA.zip",
+          "size": 1694401,
+          "sha256": null,
+          "sha1": "7ec7739eb88d20c105701dc0ef6af3cfa1b7bae7",
+          "md5": "d25de88f3e278af49ca9ba1f76036d3d",
+          "source": "original"
+        }
+      ]
+    },
     {
       "archive_item": "samsung-opensource-14401",
       "models": [
@@ -16,6 +96,21 @@
           "sha256": null,
           "sha1": "c0ae4990d00fb8fa2319bdbb66281d2e36d78f18",
           "md5": "523774a964e2d305f42813ba2b9bd588",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14400",
+      "models": [],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "23_HW-Q930C.zip",
+          "size": 1463732921,
+          "sha256": null,
+          "sha1": "f815fe045119d80f55cea7b9a929e60d991a805e",
+          "md5": "cd6d398546605b27f3ee004a44ccb084",
           "source": "original"
         }
       ]
@@ -3364,16 +3459,25 @@
       "firmware_versions": [
         "L340XXS1AZH4",
         "L340XXU1AZH2",
+        "L340XXU1AZJ3",
+        "L340ZCU1AZJ3",
         "L345NKOS1AZH4",
         "L345NKOU1AZH2",
         "L345NKOU1AZH6",
+        "L345NKOU1AZJ3",
+        "L345USQU1AZJ3",
         "L350XXS1AZH4",
         "L350XXU1AZH2",
+        "L350XXU1AZJ3",
+        "L350ZCU1AZJ3",
         "L355NKOS1AZH4",
         "L355NKOU1AZH2",
+        "L355NKOU1AZJ3",
+        "L355USQU1AZJ3",
         "L715NKOS1AZH4",
         "L715NKOU1AZH2",
-        "L715NKOU1AZH8"
+        "L715NKOU1AZH8",
+        "L715NKOU1AZJ5"
       ],
       "files": [
         {
@@ -3433,6 +3537,14 @@
           "source": "original"
         },
         {
+          "name": "SM-L345U_Opensource_L345USQU1AZJ3_L340XXU1AZJ3_L340ZCU1AZJ3_L345NKOU1AZJ3.zip",
+          "size": 899976,
+          "sha256": null,
+          "sha1": "9646c5744f727e132a91f245a572d4db04e63885",
+          "md5": "d6d86470063361188f6c665e61e3d72f",
+          "source": "original"
+        },
+        {
           "name": "SM-L350_ALL_Opensource_dts.zip",
           "size": 242326,
           "sha256": null,
@@ -3446,6 +3558,14 @@
           "sha256": null,
           "sha1": "39b48bcd65c877351990eed5679f209aaa888444",
           "md5": "065c53115ab1da862b201fd4a0336c3d",
+          "source": "original"
+        },
+        {
+          "name": "SM-L350_Opensource_L350XXU1AZJ3_L350ZCU1AZJ3_L355NKOU1AZJ3_L355USQU1AZJ3.zip",
+          "size": 727485,
+          "sha256": null,
+          "sha1": "b3b1e7079cdc51c9a35b909cfc1b5f26bc5632dd",
+          "md5": "8a11ed4e1f47cc062373969bba77e744",
           "source": "original"
         },
         {
@@ -3510,6 +3630,14 @@
           "sha256": null,
           "sha1": "f2db685b279797e2954d2e3d1ced9bd954e9821f",
           "md5": "87ef9e07ff95aacce3b4beb4c960e6ab",
+          "source": "original"
+        },
+        {
+          "name": "SM-L715N_Opensource_L715NKOU1AZJ5.zip",
+          "size": 823613,
+          "sha256": null,
+          "sha1": "b9d38e139c57b1441a902747acd36c4ad77fcde4",
+          "md5": "6200b8c1c1b5bd748032520c8fdb70a5",
           "source": "original"
         },
         {
@@ -140599,6 +140727,23 @@
           "sha256": null,
           "sha1": "4cecc369a27e19efa33fdd71695e52a965081b2f",
           "md5": "1d5d277ed0d3f843d8611d984bb4beb3",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-4406",
+      "models": [
+        "SM-G110H"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-G110H_EUR_KK_Opensource.zip",
+          "size": 195633655,
+          "sha256": null,
+          "sha1": "c41e6a1f5d0ac46202f689ff42e87ccfa493bf30",
+          "md5": "4c2ec3f05313cdbd157afe68a5a83823",
           "source": "original"
         }
       ]
