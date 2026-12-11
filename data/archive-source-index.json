@@ -1,8 +1,25 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T17:00:19+00:00",
-  "item_count": 5113,
+  "generated_at": "2026-12-11T18:25:29+00:00",
+  "item_count": 5115,
   "items": [
+    {
+      "archive_item": "samsung-opensource-14405",
+      "models": [
+        "SM-F7210"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-F7210_HKTW_16_Opensource.zip",
+          "size": 605454077,
+          "sha256": null,
+          "sha1": "1f2c4377caf57ed41f85e3fa9b130ac1c44bbb5e",
+          "md5": "60a8384fe50b0ca7728d7644e46e2e84",
+          "source": "original"
+        }
+      ]
+    },
     {
       "archive_item": "samsung-opensource-14404",
       "models": [
@@ -105083,16 +105100,105 @@
     {
       "archive_item": "samsung-opensource-11451",
       "models": [
-        "SM-A015V"
+        "SM-A015A",
+        "SM-A015AZ",
+        "SM-A015U",
+        "SM-A015U1",
+        "SM-A015V",
+        "SM-S111DL"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "A015AUCS8CWC1",
+        "A015AUCSACXA1",
+        "A015AUCU9CWH1",
+        "A015AZUCS8CWC1",
+        "A015AZUCSACXA1",
+        "A015AZUCU9CWH1",
+        "A015U1UES5CWC1",
+        "A015U1UES7CWL1",
+        "A015U1UEU6CWH6",
+        "A015UVHS7CWB2",
+        "A015UVHS9CXA2",
+        "A015UVHU8CWG3",
+        "A015VVRS8CWB2",
+        "A015VVRSACXA2",
+        "A015VVRU9CWG2",
+        "S111DLUDSCCWE1",
+        "S111DLUDSECWL1",
+        "S111DLUDUBCVK8",
+        "S111DLUDUDCWG2"
+      ],
       "files": [
         {
-          "name": "SM-A015V_NA_12_Opensource.zip",
+          "name": "SM-A015AZ_NA_12_Opensource_dts.zip",
+          "size": 33997,
+          "sha256": null,
+          "sha1": "b3d13f841003ad6e06d177aaab170e392b27ec93",
+          "md5": "45b5e59263cd93f930dbd358ac11d7ef",
+          "source": "original"
+        },
+        {
+          "name": "SM-A015A_12_Opensource_A015AUCS8CWC1_A015AZUCS8CWC1_A015U1UES5CWC1_S111DLUDSCCWE1.zip",
+          "size": 229461,
+          "sha256": null,
+          "sha1": "ad3459848683e434dc80b0c6e381f7059dc1fee1",
+          "md5": "a88e68202c7d8603c064d5e1d1c2a4f6",
+          "source": "original"
+        },
+        {
+          "name": "SM-A015A_NA_12_Opensource_dts.zip",
+          "size": 33992,
+          "sha256": null,
+          "sha1": "e47a3c1fba3c491ed8ac5ccf4f9f989fb0cd4670",
+          "md5": "cc8344d4aa550a89abe2b0b58e4e4862",
+          "source": "original"
+        },
+        {
+          "name": "SM-A015U1_NA_12_Opensource_dts.zip",
+          "size": 34008,
+          "sha256": null,
+          "sha1": "31525070eef5c2b93372293e29f58c71f64a34fc",
+          "md5": "6b2a9a4da50ebd6e6a3fbfd7cb189f30",
+          "source": "original"
+        },
+        {
+          "name": "SM-A015V_12_Opensource.zip",
           "size": 217684676,
           "sha256": null,
           "sha1": "476204c8b288877b6dd45a608e769bfde1df50d7",
           "md5": "b453332645a6e396ea490386ad3c6dde",
+          "source": "original"
+        },
+        {
+          "name": "SM-A015V_12_Opensource_A015VVRS8CWB2_A015UVHS7CWB2.zip",
+          "size": 155889,
+          "sha256": null,
+          "sha1": "112b5b3f3738d9ee66a9b32b4181069b3717db0f",
+          "md5": "351cf7b6c896a81a645714f68b3650b2",
+          "source": "original"
+        },
+        {
+          "name": "SM-A015V_12_Opensource_A015VVRSACXA2_A015U1UES7CWL1_S111DLUDSECWL1_A015AUCSACXA1_A015AZUCSACXA1_A015UVHS9CXA2.zip",
+          "size": 292276,
+          "sha256": null,
+          "sha1": "f1e69768234677dd173d9a0fb478f4454725118f",
+          "md5": "4c340d019b5fe8b6bac0c5d8787a418c",
+          "source": "original"
+        },
+        {
+          "name": "SM-A015V_12_Opensource_A015VVRU9CWG2_S111DLUDUDCWG2_A015UVHU8CWG3_A015AUCU9CWH1_A015AZUCU9CWH1_A015U1UEU6CWH6.zip",
+          "size": 251915,
+          "sha256": null,
+          "sha1": "54449e612ca1456a556d785ba7164f5ab8814c4f",
+          "md5": "09cbd3a0b0f70b5d63525b1cfd89534a",
+          "source": "original"
+        },
+        {
+          "name": "SM-S111DL_12_Opensource_S111DLUDUBCVK8.zip",
+          "size": 112308,
+          "sha256": null,
+          "sha1": "7d41e53f09ef72dfa0b167734ecfbed4676588cb",
+          "md5": "42f4c6fcc143695bb29eff41db26cdf5",
           "source": "original"
         }
       ]
@@ -137837,6 +137943,23 @@
           "sha256": null,
           "sha1": "8debd6235c04f20fe380ca804c256769ca4ac1c6",
           "md5": "c766e40c12abe66fd7932f60697fdb7e",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-7201",
+      "models": [
+        "SM-S337TL"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-S337TL_NA_NN_Opensource.zip",
+          "size": 171597947,
+          "sha256": null,
+          "sha1": "5bce425b5f594a006523b5484f37cdb9aee707cb",
+          "md5": "f087f59125c2948a392cb4f737dfe6d7",
           "source": "original"
         }
       ]
