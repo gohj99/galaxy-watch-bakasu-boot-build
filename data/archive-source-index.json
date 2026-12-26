@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T09:14:23+00:00",
+  "generated_at": "2026-12-26T08:50:16+00:00",
   "item_count": 5148,
   "items": [
     {
@@ -109731,16 +109731,68 @@
     {
       "archive_item": "samsung-opensource-11417",
       "models": [
-        "SM-G988U"
+        "SM-G9880",
+        "SM-G988U",
+        "SM-G988U1",
+        "SM-G988W"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "G9880ZHS3GWA1",
+        "G988U1UES3GWA1",
+        "G988U1UES3GWA2",
+        "G988U1UEU3GVL5",
+        "G988USQS3GWA1",
+        "G988USQS3GWA2",
+        "G988WVLS3GWA1",
+        "G988WVLS3GWA2"
+      ],
       "files": [
         {
-          "name": "SM-G988U_NA_13_Opensource.zip",
+          "name": "SM-G9880_13_Opensource_G9880ZHS3GWA1.zip",
+          "size": 866286,
+          "sha256": null,
+          "sha1": "7abe69c1647e4b8113a43a43ab8ed59473ba2c10",
+          "md5": "27f07f0b9d66cfa8d6c29f762bdc77cc",
+          "source": "original"
+        },
+        {
+          "name": "SM-G988U1_13_Opensource_G988U1UES3GWA1_G988U1UES3GWA2.zip",
+          "size": 221532,
+          "sha256": null,
+          "sha1": "58fba7a244e015892a9063f90f280eaf00c0a5a3",
+          "md5": "c3c8142c9a9a30f8ac1968c377c04d5b",
+          "source": "original"
+        },
+        {
+          "name": "SM-G988U1_13_Opensource_G988U1UEU3GVL5.zip",
+          "size": 90851,
+          "sha256": null,
+          "sha1": "fa048e03363c2229d5a1a61824c5ec2824698a95",
+          "md5": "cd4e1e7f27153f56446d3841f5169d6d",
+          "source": "original"
+        },
+        {
+          "name": "SM-G988U_13_Opensource.zip",
           "size": 259989682,
           "sha256": null,
           "sha1": "8e150a8cffdb097287bebf9f1b953a90c6dc4095",
           "md5": "d6ed3af562dfe63fa211e378ebb82089",
+          "source": "original"
+        },
+        {
+          "name": "SM-G988U_13_Opensource_G988USQS3GWA1_G988WVLS3GWA1_G988USQS3GWA2_G988WVLS3GWA2.zip",
+          "size": 176290,
+          "sha256": null,
+          "sha1": "f134be1a44b62cf43ded69df8c4cc54e951beddd",
+          "md5": "97853cc03deeee9094bb9af9ea8df249",
+          "source": "original"
+        },
+        {
+          "name": "SM-G988W_NA_13_Opensource_dts.zip",
+          "size": 45321,
+          "sha256": null,
+          "sha1": "1d0ecf973ed806c09a3833433d28111c27df0c1d",
+          "md5": "a2bfa8f97d11e7f259eea2b205966e23",
           "source": "original"
         }
       ]
