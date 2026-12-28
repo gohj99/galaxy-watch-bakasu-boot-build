@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T09:02:07+00:00",
-  "item_count": 5148,
+  "generated_at": "2026-12-28T09:59:14+00:00",
+  "item_count": 5149,
   "items": [
     {
       "archive_item": "samsung-opensource-14427",
@@ -2739,8 +2739,12 @@
       "firmware_versions": [
         "A3460ZHSGGZK1",
         "A346BXXSIGZK1",
+        "A346BXXSJGZL2",
         "A346EXXSHGZK1",
-        "A346MUBSIGZK1"
+        "A346EXXSIGZL2",
+        "A346MUBSIGZK1",
+        "A346NKSSGGZK2",
+        "A346NKSSHGZL1"
       ],
       "files": [
         {
@@ -2760,11 +2764,19 @@
           "source": "original"
         },
         {
-          "name": "SM-A346B_17_Opensource_A346BXXSIGZK1_A3460ZHSGGZK1_A346EXXSHGZK1_A346MUBSIGZK1.zip",
+          "name": "SM-A346B_17_Opensource_A346BXXSIGZK1_A3460ZHSGGZK1_A346EXXSHGZK1_A346MUBSIGZK1_A346NKSSGGZK2.zip",
           "size": 281898,
           "sha256": null,
           "sha1": "83904d9d720b76b6c21b89000427a10cca0cffa4",
           "md5": "f5baeeeee2fd53f639f69096c2b3c187",
+          "source": "original"
+        },
+        {
+          "name": "SM-A346B_17_Opensource_A346BXXSJGZL2_A346NKSSHGZL1_A346EXXSIGZL2.zip",
+          "size": 446517,
+          "sha256": null,
+          "sha1": "ceeb04e3d5c21efe760134bcc5a8283949a942ad",
+          "md5": "d92fd46be47bad1a617364bafb1fffb5",
           "source": "original"
         },
         {
@@ -38210,7 +38222,9 @@
         "M446KKSS8EZB2",
         "M446KKSS9EZE1",
         "M446KKSS9EZF1",
-        "M446KKSSAEZH1"
+        "M446KKSSAEZH1",
+        "M446KKSSBEZK1",
+        "M446KKSSBEZL3"
       ],
       "files": [
         {
@@ -38243,6 +38257,22 @@
           "sha256": null,
           "sha1": "dc222b29d5d280f596fc82e23ab74b88cfa8f2b6",
           "md5": "7610b1d91344397ed9a71c839e34d11c",
+          "source": "original"
+        },
+        {
+          "name": "SM-M446K_KOR_16_Opensource_M446KKSSBEZK1.zip",
+          "size": 301306,
+          "sha256": null,
+          "sha1": "af10b6269d7d4e113a982bb0fe6ba7a3ec786395",
+          "md5": "3417107f04f3fc92b60ac2f7d5af60f5",
+          "source": "original"
+        },
+        {
+          "name": "SM-M446K_KOR_16_Opensource_M446KKSSBEZL3.zip",
+          "size": 377972,
+          "sha256": null,
+          "sha1": "cab21d06a821f645c3330bb5440dce869826c34c",
+          "md5": "b452a1797be453bd1965d28776458c58",
           "source": "original"
         }
       ]
@@ -44939,18 +44969,21 @@
         "G9900ZHSKIZF2",
         "G9900ZHSLIZH2",
         "G9900ZHSMIZK2",
+        "G9900ZHSMIZL6",
         "G990B2XXSHIZA1",
         "G990B2XXSIIZB2",
         "G990B2XXSJIZE1",
         "G990B2XXSJIZF1",
         "G990B2XXSKIZH2",
         "G990B2XXSLIZK1",
+        "G990B2XXSLIZL1",
         "G990BXXSIIZA1",
         "G990BXXSJIZB2",
         "G990BXXSKIZE1",
         "G990BXXSKIZF1",
         "G990BXXSLIZH2",
         "G990BXXSMIZK1",
+        "G990BXXSMIZL1",
         "G990U1UESLIZA1",
         "G990U1UESMIZB2",
         "G990U1UESNIZE2",
@@ -44958,6 +44991,7 @@
         "G990U1UESOIZH2",
         "G990U1UESPIZI2",
         "G990U1UESQIZK2",
+        "G990U1UESQIZL6",
         "G990U2SQSJIZA1",
         "G990U2SQSKIZB2",
         "G990U2SQSLIZE3",
@@ -44965,6 +44999,7 @@
         "G990U2SQSMIZH2",
         "G990U2SQSNIZI2",
         "G990U2SQSOIZK2",
+        "G990U2SQSOIZL6",
         "G990U3UESJIZA1",
         "G990U3UESKIZB2",
         "G990U3UESLIZE2",
@@ -44972,6 +45007,7 @@
         "G990U3UESMIZH2",
         "G990U3UESNIZI2",
         "G990U3UESOIZK2",
+        "G990U3UESOIZL6",
         "G990USQSLIZA1",
         "G990USQSMIZB2",
         "G990USQSNIZE3",
@@ -44979,6 +45015,7 @@
         "G990USQSOIZH2",
         "G990USQSPIZI2",
         "G990USQSQIZK2",
+        "G990USQSQIZL6",
         "G990W2VLSJIZA1",
         "G990W2VLSKIZB2",
         "G990W2VLSLIZE1",
@@ -45071,6 +45108,14 @@
           "sha256": null,
           "sha1": "085c391b6d0ccbd3eab0e79245a1d7d3bb4ba960",
           "md5": "bf634df388b8e1b3fe6950150a58b751",
+          "source": "original"
+        },
+        {
+          "name": "SM-G990B_16_Opensource_G990BXXSMIZL1_G990B2XXSLIZL1_G9900ZHSMIZL6_G990U1UESQIZL6_G990U2SQSOIZL6_G990U3UESOIZL6_G990USQSQIZL6.zip",
+          "size": 393090,
+          "sha256": null,
+          "sha1": "de40421f3eb31aaaf346e2f93b6c8ed32c3c4ed4",
+          "md5": "7ec7d1b37bfd301018f7db30b2efb430",
           "source": "original"
         },
         {
@@ -142817,6 +142862,23 @@
           "sha256": null,
           "sha1": "b3a5d3f4ea67bab386aa62e6e1883556edf8dcaf",
           "md5": "49b0c4275d5be9d0abd42b56edaeb53f",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-6404",
+      "models": [
+        "SM-N930T"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-N930T_NA_MM_Opensource.zip",
+          "size": 180613710,
+          "sha256": null,
+          "sha1": "72faa15fa9961a7c353cf3396a61bab60ef656fe",
+          "md5": "51a8854bf4454b2a5acba65683bab531",
           "source": "original"
         }
       ]
