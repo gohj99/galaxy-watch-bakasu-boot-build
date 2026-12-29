@@ -46,6 +46,11 @@ def packages(path: Path, staging: Path, origin: str, depth: int = 0):
     found = False
     for index, item in enumerate(files):
         if item.is_file() and not item.is_symlink() and archive_kind(item):
+            # Samsung source bundles may also contain a separate Android
+            # Platform.tar.gz. It includes unrelated test ZIPs, not kernel
+            # source, and recursively treating those as kernel packages fails.
+            if item.name.casefold().startswith('platform.'):
+                continue
             found = True
             yield from packages(item, staging.parent / f'{staging.name}-nested-{index}',
                                 origin + '!' + item.relative_to(staging).as_posix(), depth + 1)

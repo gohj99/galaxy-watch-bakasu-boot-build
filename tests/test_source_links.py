@@ -79,8 +79,8 @@ class SourceLinkTests(unittest.TestCase):
         index = {'schema_version': 2, 'generated_at': '2026-01-01T00:00:00+00:00',
                  'item_count': 1, 'items': [{'archive_item': 'samsung-opensource-14120',
                  'models': ['SM-L315F'], 'firmware_versions': ['L315FXXS3BZF4'],
-                 'files': [{'name': BASE, 'size': 304887199},
-                           {'name': DEVICE, 'size': 495466}]}]}
+                 'files': [{'name': BASE, 'source': 'original', 'size': 304887199},
+                           {'name': DEVICE, 'source': 'original', 'size': 495466}]}]}
         report = {}
         with patch('find_source_links.read_index', return_value=index), \
                 patch('find_source_links.read_dependencies', side_effect=lambda *args: dependency(args[-1])):

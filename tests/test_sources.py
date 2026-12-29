@@ -83,6 +83,20 @@ class SourcesTests(unittest.TestCase):
         merge_archives([bundle], out, self.root / 'manifest.json')
         self.assertEqual((out / 'drivers/Makefile').read_text(), 'latest')
 
+    def test_samsung_platform_archive_is_ignored(self):
+        platform_test_zip = make_zip({'README.txt': 'not kernel source'})
+        bundle = self.archive('SM-L300_Opensource.zip', make_zip({
+            'Kernel.tar.gz': make_tar(self.complete()),
+            'Platform.tar.gz': make_tar({
+                'libcore/ojluni/src/test/dist/test-src.zip': platform_test_zip,
+            }),
+        }))
+        out = self.root / 'build/src/kernel'
+        report = merge_archives([bundle], out, self.root / 'manifest.json')
+        self.assertEqual((out / 'Makefile').read_text(), 'VERSION = 6\n')
+        self.assertEqual(len(report['packages']), 1)
+        self.assertIn('Kernel.tar.gz', report['packages'][0]['member'])
+
     def test_root_level_tree_does_not_copy_extraction_parent(self):
         first = self.archive('base.tgz', make_tar(self.complete(prefix='')))
         out = self.root / 'build/src/kernel'
