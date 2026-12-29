@@ -5,11 +5,11 @@
       "archive_item": "samsung-opensource-14120",
       "models": ["SM-L300", "SM-L305F", "SM-L305N", "SM-L305U", "SM-L310", "SM-L3150", "SM-L315F", "SM-L315N", "SM-L315U"],
       "firmware_versions": [
-        "L305USQU3BZB4", "L305FXXU3BZB4", "L315FXXU3BZB4", "L315FXXU3BZC2",
+        "L305USQU3BZB4", "L305FXXU3BZB4", "L315FXXU3BZB4", "L315FXXU3BZC2", "L315FXXU3CZK2",
         "L305USQS3BZE1", "L315FXXS3BZE1", "L305USQS3BZF4", "L315FXXS3BZF4"
       ],
       "source": "https://archive.org/metadata/samsung-opensource-14120",
-      "official_source": "https://opensource.samsung.com/uploadSearch?searchValue=L315FXXU3BZC2"
+      "official_source": "https://opensource.samsung.com/uploadSearch?searchValue=L315FXXU3CZK2"
     }
   ]
 }
