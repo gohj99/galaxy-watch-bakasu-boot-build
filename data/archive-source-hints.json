@@ -5,26 +5,11 @@
       "archive_item": "samsung-opensource-14120",
       "models": ["SM-L300", "SM-L305F", "SM-L305N", "SM-L305U", "SM-L310", "SM-L3150", "SM-L315F", "SM-L315N", "SM-L315U"],
       "firmware_versions": [
-        "L305USQU3BZB4", "L305FXXU3BZB4", "L315FXXU3BZB4", "L315FXXU3BZC2", "L315FXXU3CZK2",
+        "L305USQU3BZB4", "L305FXXU3BZB4", "L315FXXU3BZB4", "L315FXXU3BZC2",
         "L305USQS3BZE1", "L315FXXS3BZE1", "L305USQS3BZF4", "L315FXXS3BZF4"
       ],
       "source": "https://archive.org/metadata/samsung-opensource-14120",
-      "official_source": "https://opensource.samsung.com/uploadSearch?searchValue=L315FXXU3CZK2",
-      "official_files": [
-        "SM-L300_Opensource.zip",
-        "SM-L300_CHN_Opensource_dts.zip",
-        "SM-L305F_EUR_Opensource_dts.zip",
-        "SM-L305N_KOR_Opensource_dts.zip",
-        "SM-L310_ALL_Opensource_dts.zip",
-        "SM-L310_CHN_Opensource_dts.zip",
-        "SM-L3150_CHN_Opensource_dts.zip",
-        "SM-L315F_EUR_Opensource_dts.zip",
-        "SM-L315N_KOR_Opensource_dts.zip",
-        "SM-L700_ALL_Opensource_dts.zip",
-        "SM-L7050_CHN_Opensource_dts.zip",
-        "SM-L705F_EUR_Opensource_dts.zip",
-        "SM-L705N_KOR_Opensource_dts.zip"
-      ]
+      "official_source": "https://opensource.samsung.com/uploadSearch?searchValue=L315FXXU3BZC2"
     }
   ]
 }
