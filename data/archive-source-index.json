@@ -1,8 +1,25 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T09:37:59+00:00",
-  "item_count": 5165,
+  "generated_at": "2027-01-01T09:56:56+00:00",
+  "item_count": 5166,
   "items": [
+    {
+      "archive_item": "samsung-opensource-14438",
+      "models": [
+        "SM-G5700"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-G5700_HK_OO_Opensource.zip",
+          "size": 185249929,
+          "sha256": null,
+          "sha1": "e0fe02702ed4bdf94d0b64a2ee428c0952b7fff6",
+          "md5": "4931c8bccfc22751e8cffc42233a9518",
+          "source": "original"
+        }
+      ]
+    },
     {
       "archive_item": "samsung-opensource-14436",
       "models": [
@@ -2807,7 +2824,12 @@
       "models": [
         "SM-S938B"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "S938BXXSDDZJ1",
+        "S938BXXSEDZK4",
+        "S938BXXSEDZL1",
+        "S938BXXUDDZJB"
+      ],
       "files": [
         {
           "name": "SM-S938B_17_Opensource.zip",
@@ -2815,6 +2837,38 @@
           "sha256": null,
           "sha1": "c5aa2d0d77554f3790c80b5be59d426231fa00f7",
           "md5": "22f7a3f325e7ff0e7ddf1b123e1868d2",
+          "source": "original"
+        },
+        {
+          "name": "SM-S938B_17_Opensource_S938BXXSDDZJ1.zip",
+          "size": 771690,
+          "sha256": null,
+          "sha1": "9293c0ddb358401335a51c127fddf9555bb3868c",
+          "md5": "b00e2f61b7a079d44ce75c0b3abd4414",
+          "source": "original"
+        },
+        {
+          "name": "SM-S938B_17_Opensource_S938BXXSEDZK4.zip",
+          "size": 2332146,
+          "sha256": null,
+          "sha1": "1573d87c89cadeb64ec7b3f34d2ea3bbea6e5ce1",
+          "md5": "2f4d37333b529d1e2d48e6cabb81e7a6",
+          "source": "original"
+        },
+        {
+          "name": "SM-S938B_17_Opensource_S938BXXSEDZL1.zip",
+          "size": 3191657,
+          "sha256": null,
+          "sha1": "0bbe22cab3593101c51345fd3ec7f02f464903af",
+          "md5": "3f3d558975981c92341a64bfcc9ae3e8",
+          "source": "original"
+        },
+        {
+          "name": "SM-S938B_17_Opensource_S938BXXUDDZJB.zip",
+          "size": 1760441,
+          "sha256": null,
+          "sha1": "4e6a13c3101368031eb87ea3aa16080bf8e6d850",
+          "md5": "f6bbf8fe80837bc589a61aa677a0cb92",
           "source": "original"
         }
       ]
@@ -12236,14 +12290,24 @@
     {
       "archive_item": "samsung-opensource-14184",
       "models": [
+        "SM-E546B",
         "SM-M546B"
       ],
       "firmware_versions": [
-        "M546BXXSEFZG3"
+        "E546BXXSFFZH3",
+        "M546BXXSFFZH3"
       ],
       "files": [
         {
-          "name": "SM-M546B_MEA_16_Opensource.zip",
+          "name": "SM-E546B_SWA_16_Opensource_dts.zip",
+          "size": 88350,
+          "sha256": null,
+          "sha1": "a48ef74119998cfbe3a7ce3b156d12935821e5b8",
+          "md5": "997fd158da6b0e79c8befc2db5b5ed92",
+          "source": "original"
+        },
+        {
+          "name": "SM-M546B_16_Opensource.zip",
           "size": 286419019,
           "sha256": null,
           "sha1": "48fa9e64e043d2ba1146ccb8536026fad79cb79c",
@@ -12251,11 +12315,11 @@
           "source": "original"
         },
         {
-          "name": "SM-M546B_MEA_16_Opensource_M546BXXSEFZG3.zip",
-          "size": 1115,
+          "name": "SM-M546B_16_Opensource_M546BXXSFFZH3_E546BXXSFFZH3.zip",
+          "size": 14534,
           "sha256": null,
-          "sha1": "4f0ccf0ca1ce45fb2c7ac1cee57a42d9e26b79c1",
-          "md5": "a667a3af58c31d2917b18d7e512d5b3f",
+          "sha1": "a34d9a0f6301efcccbc0d6eb7e59117d61b1f6a0",
+          "md5": "9e593988a44bad3d7e24311fd9c69f2f",
           "source": "original"
         }
       ]
@@ -17620,14 +17684,43 @@
     {
       "archive_item": "samsung-opensource-14095",
       "models": [
-        "SM-S937B"
+        "SM-S9370",
+        "SM-S937B",
+        "SM-S937N",
+        "SM-S937U",
+        "SM-S937U1",
+        "SM-S937W"
       ],
       "firmware_versions": [
+        "S9370ZHS9CZG1",
+        "S9370ZHSACZH1",
+        "S9370ZHU8CZF1",
         "S937BXXS8CZF2",
         "S937BXXS9CZG3",
-        "S937BXXU8CZF1"
+        "S937BXXSACZH1",
+        "S937BXXU8CZF1",
+        "S937NKSS9CZG3",
+        "S937NKSSACZH2",
+        "S937NKSU8CZF1",
+        "S937U1UES8CZF5",
+        "S937U1UES9CZF9",
+        "S937U1UEU7CZF1",
+        "S937USQS8CZF5",
+        "S937USQS9CZF9",
+        "S937USQU7CZF1",
+        "S937WVLS8CZF5",
+        "S937WVLS9CZF9",
+        "S937WVLU7CZF1"
       ],
       "files": [
+        {
+          "name": "SM-S9370_CHN_16_Opensource_dts.zip",
+          "size": 1245583,
+          "sha256": null,
+          "sha1": "cbe3f0f29569569443b70b36aee07e883cd7ad35",
+          "md5": "75242a175c0b8bad03b2a9535c2e19ad",
+          "source": "original"
+        },
         {
           "name": "SM-S937B_16_Opensource.zip",
           "size": 646697514,
@@ -17637,11 +17730,59 @@
           "source": "original"
         },
         {
-          "name": "SM-S937B_16_Opensource_S937BXXU8CZF1_S937BXXS8CZF2_S937BXXS9CZG3.zip",
-          "size": 997588,
+          "name": "SM-S937B_16_Opensource_S937BXXS8CZF2_S937U1UES8CZF5_S937USQS8CZF5_S937WVLS8CZF5_S9370ZHS9CZG1_S937BXXS9CZG3_S937NKSS9CZG3.zip",
+          "size": 907482,
           "sha256": null,
-          "sha1": "8356e9e4b9a2a7bc95058e2b1a18869c0a32ccf2",
-          "md5": "2158cff976028c534fc762a7b5c11c75",
+          "sha1": "269568df79d422d3378d77500cab16eced74a403",
+          "md5": "9045f992ef010b28ba986c995ded2f80",
+          "source": "original"
+        },
+        {
+          "name": "SM-S937B_16_Opensource_S937BXXSACZH1_S937U1UES9CZF9_S937USQS9CZF9_S937WVLS9CZF9_S9370ZHSACZH1_S937NKSSACZH2.zip",
+          "size": 1111212,
+          "sha256": null,
+          "sha1": "414536d988513c5d7f187bf1fc072168637a88dc",
+          "md5": "a71f607ee9007cd769a37cfd8e2c444f",
+          "source": "original"
+        },
+        {
+          "name": "SM-S937B_16_Opensource_S937BXXU8CZF1_S9370ZHU8CZF1_S937NKSU8CZF1_S937U1UEU7CZF1_S937USQU7CZF1_S937WVLU7CZF1.zip",
+          "size": 1005690,
+          "sha256": null,
+          "sha1": "6045b8b69cff1e7d13e04106d0d901668dafdcdc",
+          "md5": "ea40542914a55804dc3bfcaeb8458416",
+          "source": "original"
+        },
+        {
+          "name": "SM-S937N_KOR_16_Opensource_dts.zip",
+          "size": 1058260,
+          "sha256": null,
+          "sha1": "04c29a9301979a276dad8556fdbdc20a70002a29",
+          "md5": "64edb87b966175cecec77257d60fe06c",
+          "source": "original"
+        },
+        {
+          "name": "SM-S937U1_NA_16_Opensource_dts.zip",
+          "size": 1243698,
+          "sha256": null,
+          "sha1": "9a0717471942cb5421be909249b4fde383008663",
+          "md5": "b8fbfa5c71803ac1a779b28e412eff13",
+          "source": "original"
+        },
+        {
+          "name": "SM-S937U_NA_16_Opensource_dts.zip",
+          "size": 1242793,
+          "sha256": null,
+          "sha1": "613037e68f66efe286617364635a07c0be4590df",
+          "md5": "39cb99a5ec9b009a514c8b86c0bd8de5",
+          "source": "original"
+        },
+        {
+          "name": "SM-S937W_NA_16_Opensource_dts.zip",
+          "size": 1244103,
+          "sha256": null,
+          "sha1": "0222bec9c282ab52e3a50c9c6de634446116b69b",
+          "md5": "c33fd94db046a8940b67e8b37318950e",
           "source": "original"
         }
       ]
@@ -51608,16 +51749,36 @@
     {
       "archive_item": "samsung-opensource-13314",
       "models": [
+        "SM-E546B",
         "SM-M546B"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "E546BXXU8DYE3",
+        "M546BXXU8DYE3"
+      ],
       "files": [
         {
-          "name": "SM-M546B_MEA_15_Opensource.zip",
+          "name": "SM-E546B_SWA_15_Opensource_dts.zip",
+          "size": 87906,
+          "sha256": null,
+          "sha1": "bb0bd4d0a8dbc48de9005e56a70f671a44a07b81",
+          "md5": "c9378df8cec30586a0cfc82e9e2773f1",
+          "source": "original"
+        },
+        {
+          "name": "SM-M546B_15_Opensource.zip",
           "size": 284056132,
           "sha256": null,
           "sha1": "e7498991cdee842b19d35b8fe6d0ee80b7b3e0da",
           "md5": "fa82537d592fcb7f95b9c60babb8b84f",
+          "source": "original"
+        },
+        {
+          "name": "SM-M546B_15_Opensource_M546BXXU8DYE3_E546BXXU8DYE3.zip",
+          "size": 47665,
+          "sha256": null,
+          "sha1": "07992ee2604bc0db3f53dd028767c6ce5435e59e",
+          "md5": "26ea869b56705d9c6f4b2821b22b1488",
           "source": "original"
         }
       ]
@@ -67668,16 +67829,56 @@
     {
       "archive_item": "samsung-opensource-12819",
       "models": [
+        "SM-E546B",
         "SM-M546B"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "E546BXXS5CXE2",
+        "E546BXXS6CXH1",
+        "E546BXXU4CXDC",
+        "M546BXXS5CXE2",
+        "M546BXXS6CXH1",
+        "M546BXXU4CXDC"
+      ],
       "files": [
         {
-          "name": "SM-M546B_MEA_14_Opensource.zip",
+          "name": "SM-E546B_SWA_14_Opensource_dts.zip",
+          "size": 87865,
+          "sha256": null,
+          "sha1": "a141da39735513e46b5580ed27c5aa8a26fe1d51",
+          "md5": "5a0c3079729e624e0924aee3d3cbd3c4",
+          "source": "original"
+        },
+        {
+          "name": "SM-M546B_14_Opensource.zip",
           "size": 279764782,
           "sha256": null,
           "sha1": "f00df5ac69a6f91774c43da2fd40faa5c6fcfb6f",
           "md5": "92cbdac83fda360e021ca2ea7206fc47",
+          "source": "original"
+        },
+        {
+          "name": "SM-M546B_14_Opensource_M546BXXS5CXE2_E546BXXS5CXE2.zip",
+          "size": 602900,
+          "sha256": null,
+          "sha1": "65ed84759785c6c00d53e01f21cfd35841452aa1",
+          "md5": "f21791066e04655fcc90248cd1510181",
+          "source": "original"
+        },
+        {
+          "name": "SM-M546B_14_Opensource_M546BXXS6CXH1_E546BXXS6CXH1.zip",
+          "size": 438727,
+          "sha256": null,
+          "sha1": "51400b5416affe8c9c26d6f61ab76471ddd65fb2",
+          "md5": "e4aa349400293633e45ffd91e3502ff9",
+          "source": "original"
+        },
+        {
+          "name": "SM-M546B_14_Opensource_M546BXXU4CXDC_E546BXXU4CXDC.zip",
+          "size": 626413,
+          "sha256": null,
+          "sha1": "f6a8c4f2d571e259db2e8b739a831c8b71716011",
+          "md5": "f7b7ecddd6a3107cc987d0b03a4981e3",
           "source": "original"
         }
       ]
@@ -95992,16 +96193,36 @@
     {
       "archive_item": "samsung-opensource-11911",
       "models": [
+        "SM-E546B",
         "SM-M546B"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "M546BXXS3AWK2",
+        "M546BXXS3AWK4"
+      ],
       "files": [
+        {
+          "name": "SM-E546B_SWA_13_Opensource_dts.zip",
+          "size": 87407,
+          "sha256": null,
+          "sha1": "c90232c9039ea2f7bc4ae5810690ad52bc6b2b90",
+          "md5": "1e566357e8e42e31dec52b3fc7da9666",
+          "source": "original"
+        },
         {
           "name": "SM-M546B_13_Opensource.zip",
           "size": 245578994,
           "sha256": null,
           "sha1": "fe326ce5bc5adfbb191068057cd6249cbe63cbed",
           "md5": "8573ff8bb930f633c31723e86d4bc306",
+          "source": "original"
+        },
+        {
+          "name": "SM-M546B_13_Opensource_M546BXXS3AWK2_M546BXXS3AWK4.zip",
+          "size": 215501,
+          "sha256": null,
+          "sha1": "c12f14095b45a3d715b98ad7984ab19cceb15dd3",
+          "md5": "46e0d0260173dc29ebce02ffb73bf846",
           "source": "original"
         }
       ]
@@ -99453,10 +99674,19 @@
     {
       "archive_item": "samsung-opensource-11804",
       "models": [
+        "SM-E546B",
         "SM-M546B"
       ],
       "firmware_versions": [],
       "files": [
+        {
+          "name": "SM-E546B_SWA_13_Opensource_dts.zip",
+          "size": 87337,
+          "sha256": null,
+          "sha1": "9412f9930bd573d251e46b2be48df4c2b727a78c",
+          "md5": "55618aad3320c37b38791f39bae472cf",
+          "source": "original"
+        },
         {
           "name": "SM-M546B_13_Opensource.zip",
           "size": 245211618,
@@ -104355,16 +104585,36 @@
     {
       "archive_item": "samsung-opensource-11649",
       "models": [
+        "SM-E546B",
         "SM-M546B"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "E546BXXU1AWC5",
+        "M546BXXS2AWE1"
+      ],
       "files": [
+        {
+          "name": "SM-E546B_13_Opensource_E546BXXU1AWC5.zip",
+          "size": 86620,
+          "sha256": null,
+          "sha1": "096b18c9e20380a0e13d23ee6ffbb4366131367b",
+          "md5": "1809cb5fc051710e7876fa1acc64b881",
+          "source": "original"
+        },
         {
           "name": "SM-M546B_13_Opensource.zip",
           "size": 292307101,
           "sha256": null,
           "sha1": "16e6a0a2924e3c05be39294d401c2af6e406ba22",
           "md5": "3a1fc9478fe7d7f139958bf36ff87d5b",
+          "source": "original"
+        },
+        {
+          "name": "SM-M546B_13_Opensource_M546BXXS2AWE1.zip",
+          "size": 80526,
+          "sha256": null,
+          "sha1": "686fdba6cb467ae2b0c6a347f5d33ee415897177",
+          "md5": "1a8ddd2c2c4a68ffa4c926e1c28ecee0",
           "source": "original"
         }
       ]
@@ -113836,7 +114086,20 @@
       "models": [
         "SM-N976B"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "N976BXXS8HWC3",
+        "N976BXXS8HWC5",
+        "N976BXXS8HWF3",
+        "N976BXXS8HWG2",
+        "N976BXXS8HWG6",
+        "N976BXXS8HWG7",
+        "N976BXXS9HWG9",
+        "N976BXXS9HWHA",
+        "N976BXXS9HWHB",
+        "N976BXXU8HWB2",
+        "N976BXXU8HWF4",
+        "N976BXXU9HXJ1"
+      ],
       "files": [
         {
           "name": "SM-N976B_12_Opensource.zip",
@@ -113844,6 +114107,38 @@
           "sha256": null,
           "sha1": "e0a240d8954d0420d99762dd70d66ff51b45db7c",
           "md5": "5719eecdf8a9c2724eaff5038bd99b26",
+          "source": "original"
+        },
+        {
+          "name": "SM-N976B_12_Opensource_N976BXXS8HWC3_N976BXXS8HWC5_N976BXXU8HWF4.zip",
+          "size": 409489,
+          "sha256": null,
+          "sha1": "9c930021a085ccdb42913d9f1787a97cf431d477",
+          "md5": "101e057d68d084a3cfb709dd5e111d76",
+          "source": "original"
+        },
+        {
+          "name": "SM-N976B_12_Opensource_N976BXXS8HWF3_N976BXXS8HWG2_N976BXXS8HWG6_N976BXXS8HWG7.zip",
+          "size": 1149799,
+          "sha256": null,
+          "sha1": "999f3304d7f2e7825daa368aee78add60dd0d794",
+          "md5": "e1bc2cb4c90b11c3a0a115f07c3732db",
+          "source": "original"
+        },
+        {
+          "name": "SM-N976B_12_Opensource_N976BXXS9HWG9_N976BXXS9HWHA_N976BXXS9HWHB_N976BXXU9HXJ1.zip",
+          "size": 1196474,
+          "sha256": null,
+          "sha1": "401a7fa65d24b82a66b87c8c6ef70bb146a06741",
+          "md5": "88b584b78e4bda20cddc7af2dc648b6f",
+          "source": "original"
+        },
+        {
+          "name": "SM-N976B_12_Opensource_N976BXXU8HWB2.zip",
+          "size": 348516,
+          "sha256": null,
+          "sha1": "45caefd7e4d27e87a4f6d2fb50c12a099059e194",
+          "md5": "3ea070a3c46d4c1d0ccfe00885ad6095",
           "source": "original"
         }
       ]
