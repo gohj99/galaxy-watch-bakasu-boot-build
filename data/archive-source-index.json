@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T09:56:56+00:00",
-  "item_count": 5166,
+  "generated_at": "2027-01-02T09:23:41+00:00",
+  "item_count": 5167,
   "items": [
     {
       "archive_item": "samsung-opensource-14438",
@@ -16,6 +16,23 @@
           "sha256": null,
           "sha1": "e0fe02702ed4bdf94d0b64a2ee428c0952b7fff6",
           "md5": "4931c8bccfc22751e8cffc42233a9518",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14437",
+      "models": [
+        "SM-A7100"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-A7100_HK_NN_Opensource.zip",
+          "size": 204739823,
+          "sha256": null,
+          "sha1": "2ca823ece04f5e8ff256c3657cc164070f6679b3",
+          "md5": "322761152f62d95f737244bc375373e3",
           "source": "original"
         }
       ]
